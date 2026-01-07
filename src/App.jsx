@@ -1,16 +1,16 @@
 import Home from './pages/homePage/HomePage.jsx'
 import {Route, Routes, NavLink, Link} from 'react-router-dom';
-import logoKlein from './assets/logoKlein/logo-klein.svg'
+import logoKlein from './assets/logo-klein.svg'
 import './App.css'
 
 function App() {
 
   return (
     <>
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div className="container">
+        <nav className="main-navigation outer-content-container">
+            <div className="inner-nav-container">
                 <button>
-                    <img src={logoKlein} alt="logoKlein" />
+                    <img className="logo" src={logoKlein} alt="logoKlein" />
                 </button>
                 <ul className="navbar-nav">
                     <li>
