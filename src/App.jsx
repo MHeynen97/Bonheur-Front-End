@@ -28,7 +28,7 @@ function App() {
                 </ul>
                 <ul className="navbar-nav">
                     <li>
-                        <NavLink className={({ isActive }) => isActive ? "active-link" : "default-link"} to="/">Merken</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "active-link" : "default-link"} to="/merken">Merken</NavLink>
                     </li>
                 </ul>
             </div>
