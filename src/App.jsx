@@ -10,8 +10,7 @@ import './App.css'
 function App() {
     const navigate = useNavigate();
 
-    function onClick(e) {
-        e.preventDefault()();
+    function onClick() {
         navigate("/")
     }
   return (
