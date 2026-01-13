@@ -2,7 +2,7 @@ import Home from './pages/homePage/HomePage.jsx'
 import Brands from './pages/brandPage/BrandPage.jsx'
 import BrandsDetails from './pages/brandPageDetails/BrandPageDetails.jsx'
 import Contact from './pages/contactPage/ContactPage.jsx'
-import About from './pages/aboutPage/AboutPage.css.jsx'
+import About from './pages/aboutPage/AboutPage.jsx'
 import {Route, Routes, NavLink, useNavigate} from 'react-router-dom';
 import logoKlein from './assets/logo-klein.svg'
 import './App.css'
