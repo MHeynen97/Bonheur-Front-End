@@ -1,8 +1,12 @@
+import {useParams} from "react-router-dom";
+
 function BrandPageDetails() {
+
+    const{ id} = useParams();
 
     return (
         <>
-            <h1>"Naam merk"</h1>
+            <h1>"Naam {id}"</h1>
         </>
     )
 }
