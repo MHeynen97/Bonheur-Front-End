@@ -5,6 +5,10 @@
   box-sizing: border-box;
 }
 
+h1{
+  text-align: center;
+}
+
 html, body, #root {
   margin: 0;
   padding: 0;
@@ -39,7 +43,7 @@ main {
   /* full width zonder scrollbars door vw + padding-issues */
   left: 0;
   right: 0;           /* i.p.v. width:100vw om overflow te vermijden */
-  width: 100%;
+  width: 100vw;
 
   background-color: #232F23;
   border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -61,11 +65,9 @@ main {
   padding: 12px 20px;
 
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 24px;
 }
-
 /* --- LOGO BUTTON --- */
 
 .main-button {
@@ -73,7 +75,6 @@ main {
   align-items: center;
   border: 1px solid transparent; /* voorkomt jump op hover */
   background: transparent;
-  padding: 0;
   cursor: pointer;
 }
 
@@ -112,11 +113,12 @@ main {
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.default-link:hover {
+.default-link:hover,
+.active-link:hover{
   color: #EBECEC;
 }
 
 .active-link {
-  color: #EBECEC;
+  color: #A0BDB2;
   border-bottom: 2px solid #A0BDB2;
 }
