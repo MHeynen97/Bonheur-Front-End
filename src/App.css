@@ -1,61 +1,122 @@
-#root {
-  max-width: 1280px;
+
+/* --- RESET & BASICS --- */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #232F23;
+  color: #EBECEC;
+}
+
+/* --- MAIN CONTENT AREA --- */
+
+main {
+  /* ruimte onder de sticky navbar (110px logo + padding + shadow) */
+  padding-top: 132px;
+
+  /* pagina moet gevuld blijven */
+  min-height: calc(100dvh - 132px);
+
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
+/* --- NAVIGATION BAR --- */
+
+
+/* NAVIGATION BAR: full-bleed achtergrond */
 .main-navigation {
-  background-color: var(--color-secondary);
-  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  /* full width zonder scrollbars door vw + padding-issues */
+  left: 0;
+  right: 0;           /* i.p.v. width:100vw om overflow te vermijden */
+  width: 100%;
+
+  background-color: #232F23;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+
+  /* zorg dat eventuele “outer-content-container” niets versmalt */
+  max-width: none !important;
 }
 
+/* Inhoudsrail: centreer binnen de full-bleed bar */
 .inner-nav-container {
-  flex-basis: 1400px;
-  flex-shrink: 1;
-  flex-grow: 0;
-  /*We voegen margin toe aan de linker- en rechterkant, zodat de content nooit helemaal tegen de rand gedrukt kan worden*/
-  margin: 0 20px;
-  /*We zorgen er ook voor dat deze flex-item op haar beurt ook weer een flexbox container is, waarin alle children onder elkaar komen te staan*/
+  /* rail centreren */
+  margin-left: auto;
+  margin-right: auto;
+
+  /* railbreedte */
+  max-width: 1200px;         /* pas aan naar wens */
+  width: 100%;
+  padding: 12px 20px;
+
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
+/* --- LOGO BUTTON --- */
+
+.main-button {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent; /* voorkomt jump op hover */
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.main-button:hover {
+  border-color: #CBA73C;
+}
+
+.main-button:focus-visible {
+  outline: 2px solid #CBA73C;
+  outline-offset: 2px;
+}
 
 .logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+  height: 110px;
+  width: auto;
+  display: block;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* --- NAVIGATION LINKS --- */
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.default-link,
+.active-link {
+  color: #A0BDB2;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 4px;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.card {
-  padding: 2em;
+.default-link:hover {
+  color: #EBECEC;
 }
 
-.read-the-docs {
-  color: #888;
+.active-link {
+  color: #EBECEC;
+  border-bottom: 2px solid #A0BDB2;
 }
