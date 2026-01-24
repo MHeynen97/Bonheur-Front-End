@@ -1,0 +1,16 @@
+h1{
+    color: #A0BDB2;
+}
+.brandCard{
+    display: inline-block;
+    padding: 10px;
+    border: #242424 solid 3px;
+    background-color: #A0BDB2;
+    border-radius: 10px;
+    color: #232F23;
+    width: fit-content;
+}
+
+img{
+    max-width: 150px;
+}

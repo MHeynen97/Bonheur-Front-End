@@ -1,4 +1,4 @@
-import Navigation from "../../components/navigationComponent/Navigation.jsx";
+import './BrandPage.css'
 import BrandCardComponent from "../../components/brandCardComponent/BrandCardComponent.jsx";
 
 function BrandPage() {
@@ -6,8 +6,31 @@ function BrandPage() {
     return (
         <>
             <h1>Merken</h1>
-            <div className="brand-component">
-                <BrandCardComponent/>
+            <div className="brandCardContainer">
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
+                <div className="brand-component">
+                    <BrandCardComponent/>
+                </div>
             </div>
         </>
     )
