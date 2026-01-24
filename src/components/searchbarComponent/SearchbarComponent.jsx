@@ -1,17 +1,16 @@
 import './searchbarComponent.css';
 
+
 export default function SearchBarComponent() {
-    function onSubmit() {
-        console.log("Submitting...");
+    function onClick() {
+        console.log("clicked");
     }
     return (
         <>
             <div className="searchbarComponent">
-                <form onSubmit={onSubmit}>
-                    <div>
-                        <label form="search">Zoek een merk</label>
-                        <input type={'text'} name={'search'}/>
-                    </div>
+                <form className="searchbarComponentForm" onSubmit={onClick}>
+                    <input type="text" placeholder=" merknaam" />
+                    <button type="submit">Zoek</button>
                 </form>
             </div>
         </>

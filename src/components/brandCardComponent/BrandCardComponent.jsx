@@ -11,7 +11,7 @@ export default function BrandCardComponent(){
             <img src={merkTest} alt="merkLogoTest" />
             <br/>
             <p>
-                <h2>{name}</h2>
+                {name}
             </p>
         </div>
     )

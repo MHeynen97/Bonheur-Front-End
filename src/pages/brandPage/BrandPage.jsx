@@ -1,5 +1,6 @@
 import './BrandPage.css'
 import BrandCardComponent from "../../components/brandCardComponent/BrandCardComponent.jsx";
+import SearchBarComponent from "../../components/searchbarComponent/SearchbarComponent.jsx";
 
 function BrandPage() {
 
@@ -7,7 +8,7 @@ function BrandPage() {
         <>
             <h1>Merken</h1>
             <div className="searchbarComponentContainer">
-                <searchBarComponent />
+                <SearchBarComponent/>
             </div>
             <div className="brandCardContainer">
                 <div className="brand-component">
