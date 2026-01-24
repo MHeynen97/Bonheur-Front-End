@@ -6,6 +6,9 @@ function BrandPage() {
     return (
         <>
             <h1>Merken</h1>
+            <div className="searchbarComponentContainer">
+                <searchBarComponent />
+            </div>
             <div className="brandCardContainer">
                 <div className="brand-component">
                     <BrandCardComponent/>
