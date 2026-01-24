@@ -4,7 +4,7 @@ import BrandsDetails from './pages/brandPageDetails/BrandPageDetails.jsx'
 import Contact from './pages/contactPage/ContactPage.jsx'
 import About from './pages/aboutPage/AboutPage.jsx'
 import {Route, Routes, NavLink, useNavigate} from 'react-router-dom';
-import logoKlein from './assets/logo-klein.svg'
+import logoBanner from './assets/logo-groot.svg'
 import './App.css'
 
 function App() {
@@ -17,8 +17,8 @@ function App() {
     <>
         <nav className="main-navigation outer-content-container">
             <div className="inner-nav-container">
-                <button onClick={onClick}>
-                    <img className="logo" src={logoKlein} alt="logoKlein" />
+                <button onClick={onClick} className="main-button">
+                    <img className="logo" src={logoBanner} alt="Logo Banner" />
                 </button>
                 <ul className="navbar-nav">
                     <li>
