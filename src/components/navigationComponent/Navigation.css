@@ -5,10 +5,10 @@
     color: #A0BDB2;
 }
 
+
 .navigation ul{
     display: flex;
     flex-wrap: wrap;
-    float: right;
     margin: 20 0px;
     padding: 0 25px;
 }
@@ -16,4 +16,36 @@
 .navigation ul li{
     list-style: none;
     padding-right:10px;
+}
+
+.hamburgerList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.socialElement{
+    display: inline;
+}
+.hamburgerList li {
+    list-style: none;
+    padding-right: 10px;
+}
+
+/* when closed, hide the whole list */
+.hamburgerList.is-closed {
+    display: none;
+}
+
+/* optional: when open */
+.hamburgerList.is-open {
+    display: block; /* or flex */
+}
+
+.hamburger img{
+    max-width: 50px;
+}
+
+.hamburgerList img {
+    max-width: 50px;
 }

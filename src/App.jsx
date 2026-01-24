@@ -31,10 +31,11 @@ function App() {
                         <NavLink className={({ isActive }) => isActive ? "active-link" : "default-link"} to="/merken">Merken</NavLink>
                     </li>
                 </ul>
+                <div className="nav-component">
+                    <Navigation/>
+                </div>
             </div>
-            <div className="nav-component">
-                <Navigation/>
-            </div>
+
         </nav>
       <main>
           <Routes>
