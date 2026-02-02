@@ -1,12 +1,14 @@
 import {useParams} from "react-router-dom";
 
-function BrandPageDetails() {
 
-    const{ id} = useParams();
+
+function BrandPageDetails() {
+    const{ merkNaam} = useParams();
 
     return (
         <>
-            <h1>"Naam {id}"</h1>
+            <h1>"{merkNaam}"</h1>
+            fetch()
         </>
     )
 }
