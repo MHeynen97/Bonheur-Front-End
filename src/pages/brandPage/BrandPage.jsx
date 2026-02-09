@@ -7,11 +7,13 @@ import {useEffect, useState} from "react";
 
 function BrandPage() {
     const [brands, setBrands] = useState([]);
-    const [error, setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
     useEffect(() => {
         async function fetchBrands(){
-            setLoading(false);
+            setLoading(true);
+            setError('');
             try{
                 const result = await axios.get(
                     "https://novi-backend-api-wgsgz.ondigitalocean.app/api/merken",
@@ -26,7 +28,10 @@ function BrandPage() {
             }
             catch(error){
                 console.log(error);
-                setLoading(true);
+                setError('Merken ophalen is mislukt.');
+            }
+            finally {
+                setLoading(false);
             }
         }
         fetchBrands();
@@ -41,6 +46,9 @@ function BrandPage() {
                 <div className="search-bar-container">
                     <SearchBarComponent />
                 </div>
+
+                {loading && <p>Bezig met laden...</p>}
+                {error && <p className="error">{error}</p>}
 
                 {brands.length > 0 ? (
                     <div className="brandcards-grid">
