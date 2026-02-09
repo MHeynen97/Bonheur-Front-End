@@ -9,6 +9,7 @@ function BrandPage() {
     const [brands, setBrands] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const [selectedBrand, setSelectedBrand] = useState(null);
 
     useEffect(() => {
         async function fetchBrands(){
@@ -23,7 +24,6 @@ function BrandPage() {
                             "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
                         },
                 });
-                console.log(result.data);
                 setBrands(result.data);
             }
             catch(error){
@@ -44,13 +44,22 @@ function BrandPage() {
                 <h1>Merken</h1>
 
                 <div className="search-bar-container">
-                    <SearchBarComponent />
+                    <SearchBarComponent
+                    onResult={(merk) =>setSelectedBrand(merk)}
+                    onClear ={() => setSelectedBrand(null)}/>
                 </div>
 
                 {loading && <p>Bezig met laden...</p>}
                 {error && <p className="error">{error}</p>}
 
-                {brands.length > 0 ? (
+                {/*Als er gezocht wordt naar een merk*/}
+                {selectedBrand ? (
+                    <div className="brandcards-grid">
+                        <BrandCardComponent brand={selectedBrand} />
+                    </div>
+                ) : (
+                    // standaard alle merken tonen
+                    brands.length > 0 ? (
                     <div className="brandcards-grid">
                         {brands.map((brand) => (
                             <BrandCardComponent
@@ -61,6 +70,7 @@ function BrandPage() {
                     </div>
                 ) : (
                     <p>Geen merken gevonden.</p>
+                )
                 )}
             </div>
         </section>

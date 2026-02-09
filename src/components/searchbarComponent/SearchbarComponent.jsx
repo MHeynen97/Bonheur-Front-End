@@ -2,10 +2,9 @@ import './searchbarComponent.css';
 import axios from "axios";
 import {useState} from "react";
 
-export default function SearchBarComponent() {
+export default function SearchBarComponent({onResult, onClear}) {
     const[error, setError] = useState('');
     const[searchQuery, setSearchQuery] = useState('');
-    const[merkInfo, setMerkInfo] = useState({});
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -22,14 +21,19 @@ export default function SearchBarComponent() {
                         "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
                     },
                 });
-            const merk = response.data;
-            console.log(merk);
-            setMerkInfo(merk);
-            setSearchQuery('');
+            const merk = response.data?.[0];
+
+            if(!merk) {
+                setError(`${searchQuery} bestaat niet. Probeer het opnieuw.`);
+                onResult?.(null);
+                return;
+            }
+            onResult?.(merk);
         }
         catch (error) {
             console.log(error);
             setError(`${searchQuery} bestaat niet. Probeer het opnieuw.`);
+            onResult?.(null);
         }
     }
 
@@ -43,17 +47,20 @@ export default function SearchBarComponent() {
                         id="query-field"
                         placeholder=" merknaam"
                         value={searchQuery}
-                        onChange={(event) => setSearchQuery(event.target.value)}
+                        onChange={(event) => {
+                            const value = event.target.value;
+                            setSearchQuery(value); //set het ingevulde waarde naar de searchquery const
+
+                            // als het veld leeg is toon alle merken
+                            if (value.trim() === '') {
+                                setError('');
+                                onClear?.(); // zet selectedBrand in BrandPage terug naar null
+                            }
+                        }}
                     />
-                    <button type="submit">Zoek</button>
+                    <button type="submit" disabled={searchQuery.trim() === ''}>Zoek</button>
                     {error && <span id="error-message">{error}</span>}
                 </form>
-                {Object.keys(merkInfo).length > 0 &&
-                <article className="merkInfo">
-                    <span className="merkInfoLabel">
-                        Test
-                    </span>
-                </article>}
             </div>
         </>
     )
