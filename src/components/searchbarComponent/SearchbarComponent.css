@@ -1,24 +1,33 @@
 .searchbarComponent {
-    display: inline-flex;
-    align-items: center;
-    padding-left: 44%;
+    display: flex;
+    justify-content: center;
     padding-bottom: 10%;
 }
 
+.searchbarComponentForm {
+    display: flex;
+    align-items: stretch;
+}
+
 .searchbarComponent input {
-    border: #ccc 1px solid;
+    border-radius: 15px 0 0 15px;
     background: #EBECEC;
     color: #232F23;
-    height: 45px;
-    border-radius: 15px 0 0 15px;
-    padding: 0;
-    margin:0;
 }
+
 .searchbarComponent button {
+    border-radius: 0 15px 15px 0;
     background: #A0BDB2;
     color: #232F23;
+    cursor: pointer;
+}
+
+.searchbarComponent input,
+.searchbarComponent button {
     height: 45px;
-    border-radius: 0 15px 15px 0;
-    padding: 0;
+    line-height: 45px;
+    border: 1px solid #ccc;
+    padding: 0 16px;
     margin: 0;
+    box-sizing: border-box;
 }
