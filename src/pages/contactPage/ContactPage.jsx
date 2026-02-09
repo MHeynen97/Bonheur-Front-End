@@ -4,8 +4,10 @@ import { useState } from "react";
 import axios from "axios";
 
 function ContactPage() {
+    const [naam, setNaam] = useState('');
     const [email, setEmail] = useState('');
     const [error, setError] = useState('');
+    const [message, setMessage] = useState('');
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -17,7 +19,10 @@ function ContactPage() {
         try {
             await axios.post(
                 url,
-                { email },
+                {
+                    naam: naam,
+                    email: email,
+                },
                 {
                     headers: {
                         "novi-education-project-id":
@@ -25,8 +30,9 @@ function ContactPage() {
                     },
                 }
             );
-
             setEmail('');
+            setNaam('');
+            setMessage('Het is gelukt. Je bent aangemeld voor de email');
         } catch (error) {
             console.log(error);
             setError("Aanmelden niet gelukt.");
@@ -57,22 +63,27 @@ function ContactPage() {
                 </ul>
             </section>
 
-            {/* MIDDEN: LINKS + RECHTS */}
             <div className="contact-row">
-                {/* LINKS */}
                 <section className="contact-section contact-col">
                     <h2 className="contact-heading">Contact</h2>
                     <ul className="contact-list">
                         <li>Telefoon: 0521‑519189</li>
                         <li>Email: willemijn@willemijnbonheur.nl</li>
                     </ul>
+                    <section className="contact-section contact-socials">
+                        <SocialsComponent />
+                    </section>
                 </section>
-
-                {/* RECHTS */}
                 <section className="contact-section nieuwsbrief contact-col">
                     <h2 className="contact-heading">Meld je aan voor de nieuwsbrief</h2>
-
                     <form className="nieuwsbrief-form" onSubmit={handleSubmit}>
+                        <input
+                            type="text"
+                            placeholder="naam"
+                            value={naam}
+                            onChange={(e) => setNaam(e.target.value)}
+                            required
+                        />
                         <input
                             type="email"
                             name="email"
@@ -84,15 +95,10 @@ function ContactPage() {
                         />
                         <button type="submit">Aanmelden</button>
                     </form>
-
                     {error && <p className="error">{error}</p>}
+                    {message && <p className="message">{message}</p>}
                 </section>
             </div>
-
-            <section className="contact-section contact-socials">
-                <SocialsComponent />
-            </section>
-
         </div>
     );
 }

@@ -90,13 +90,16 @@
     line-height: 45px;
     border: 1px solid #ccc;
     border-right: none;
-    border-radius: 15px 0 0 15px;
     padding: 0 16px;
     background: #EBECEC;
     color: #232F23;
     box-sizing: border-box;
     flex: 1;
     min-width: 0;
+}
+
+.nieuwsbrief-form input:first-of-type {
+    border-radius: 15px 0 0 15px;
 }
 
 /* BUTTON */
