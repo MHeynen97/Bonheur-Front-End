@@ -7,11 +7,14 @@ import {useEffect, useState} from "react";
 
 function BrandPage() {
     const [brands, setBrands] = useState([]);
-    const [error, setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+    const [selectedBrand, setSelectedBrand] = useState(null);
 
     useEffect(() => {
         async function fetchBrands(){
-            setLoading(false);
+            setLoading(true);
+            setError('');
             try{
                 const result = await axios.get(
                     "https://novi-backend-api-wgsgz.ondigitalocean.app/api/merken",
@@ -21,12 +24,14 @@ function BrandPage() {
                             "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
                         },
                 });
-                console.log(result.data);
                 setBrands(result.data);
             }
             catch(error){
                 console.log(error);
-                setLoading(true);
+                setError('Merken ophalen is mislukt.');
+            }
+            finally {
+                setLoading(false);
             }
         }
         fetchBrands();
@@ -39,10 +44,22 @@ function BrandPage() {
                 <h1>Merken</h1>
 
                 <div className="search-bar-container">
-                    <SearchBarComponent />
+                    <SearchBarComponent
+                    onResult={(merk) =>setSelectedBrand(merk)}
+                    onClear ={() => setSelectedBrand(null)}/>
                 </div>
 
-                {brands.length > 0 ? (
+                {loading && <p>Bezig met laden...</p>}
+                {error && <p className="error">{error}</p>}
+
+                {/*Als er gezocht wordt naar een merk*/}
+                {selectedBrand ? (
+                    <div className="brandcards-grid">
+                        <BrandCardComponent brand={selectedBrand} />
+                    </div>
+                ) : (
+                    // standaard alle merken tonen
+                    brands.length > 0 ? (
                     <div className="brandcards-grid">
                         {brands.map((brand) => (
                             <BrandCardComponent
@@ -53,6 +70,7 @@ function BrandPage() {
                     </div>
                 ) : (
                     <p>Geen merken gevonden.</p>
+                )
                 )}
             </div>
         </section>
