@@ -1,3 +1,7 @@
+.brandpage-section h1 {
+    text-align: center;
+}
+
 .brandCardContainer{
     display: flex;
     align-items: center;

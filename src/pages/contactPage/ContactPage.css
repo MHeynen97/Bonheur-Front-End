@@ -1,0 +1,132 @@
+/* PAGE */
+.contact-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* SECTIONS */
+.contact-section {
+    margin-bottom: 40px;
+}
+
+/* HEADINGS */
+.contact-heading {
+    margin-bottom: 16px;
+    color: #A0BDB2;
+    font-weight: 600;
+}
+
+/* TABLE */
+.contact-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.contact-table th,
+.contact-table td {
+    padding: 10px 0;
+    text-align: left;
+    color: #EBECEC;
+}
+
+.contact-table th {
+    font-weight: 500;
+    width: 20%;
+}
+
+/* LISTS */
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list li {
+    margin-bottom: 6px;
+    color: #EBECEC;
+}
+
+/* SOCIALS */
+.contact-socials {
+    margin-top: 24px;
+}
+
+/* CONTACT + NIEUWSBRIEF ROW */
+.contact-row {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.contact-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-row .contact-section {
+    margin-bottom: 0;
+}
+
+/* NIEUWSBRIEF CARD */
+.nieuwsbrief {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+/* NIEUWSBRIEF FORM */
+.nieuwsbrief-form {
+    display: flex;
+    align-items: stretch;
+    margin-top: 16px;
+}
+
+/* INPUT */
+.nieuwsbrief-form input {
+    height: 45px;
+    line-height: 45px;
+    border: 1px solid #ccc;
+    border-right: none;
+    padding: 0 16px;
+    background: #EBECEC;
+    color: #232F23;
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+}
+
+.nieuwsbrief-form input:first-of-type {
+    border-radius: 15px 0 0 15px;
+}
+
+/* BUTTON */
+.nieuwsbrief-form button {
+    height: 45px;
+    line-height: 45px;
+    border: 1px solid #ccc;
+    border-left: none;
+    border-radius: 0 15px 15px 0;
+    padding: 0 20px;
+    background: #A0BDB2;
+    color: #232F23;
+    cursor: pointer;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+}
+
+/* HOVER / FOCUS */
+.nieuwsbrief-form input:focus,
+.nieuwsbrief-form button:hover {
+    outline: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .contact-row {
+        flex-direction: column;
+        gap: 24px;
+    }
+}

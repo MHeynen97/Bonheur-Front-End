@@ -1,51 +1,73 @@
 .navigation {
-    width: 100%;
-    height: 50px;
-    background: #232F23;
-    color: #A0BDB2;
+    position: relative;
 }
 
-
-.navigation ul{
-    display: flex;
-    flex-wrap: wrap;
-    margin: 20 0px;
-    padding: 0 25px;
+/* Hamburger button */
+.hamburger {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
 }
 
-.navigation ul li{
-    list-style: none;
-    padding-right:10px;
+.hamburger img {
+    max-width: 50px;
+    display: block;
 }
 
+/* Hamburger menu container */
 .hamburgerList {
+    list-style: none;
+    padding: 15px;
+    margin: 0;
+
+    /* GEEN width, GEEN vw */
+    background-color: #232F23;
+}
+
+/* Closed state */
+.hamburgerList.is-closed {
+    display: none;
+}
+
+/* Open state */
+.hamburgerList.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Navigation links inside hamburger */
+.navList {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.socialElement{
-    display: inline;
+.navList li {
+    margin-bottom: 8px;
 }
-.hamburgerList li {
+
+.navList a {
+    color: #A0BDB2;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navList a:hover {
+    color: #EBECEC;
+}
+
+/* Socials */
+.socialList {
+    display: flex;
+    gap: 10px;
     list-style: none;
-    padding-right: 10px;
+    padding: 0;
+    margin: 0;
 }
 
-/* when closed, hide the whole list */
-.hamburgerList.is-closed {
-    display: none;
-}
-
-/* optional: when open */
-.hamburgerList.is-open {
-    display: block; /* or flex */
-}
-
-.hamburger img{
-    max-width: 50px;
-}
-
-.hamburgerList img {
-    max-width: 50px;
+.socialMedia {
+    max-width: 40px;
+    display: block;
 }
