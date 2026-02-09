@@ -1,45 +1,44 @@
-import "./Navigation.css"
-import insta from "../../assets/instagram-logo.png"
-import facebook from "../../assets/facebook-logo.png"
-import pinterest from "../../assets/pinterest-logo.png"
-import whatsapp from "../../assets/whatsapp-logo.png"
-import Hamburger from "../hamburgerComponent/Hamburger.jsx";
+import "./Navigation.css";
 import React from "react";
+import { NavLink } from "react-router-dom";
+import Hamburger from "../hamburgerComponent/Hamburger.jsx";
+import SocialsComponent from "../socialsComponent/SocialsComponent.jsx";
 
 export default function Navigation() {
     const [hamburgerOpen, setHamburgerOpen] = React.useState(false);
-    const toggleHamburger = () => {
-        setHamburgerOpen(!hamburgerOpen);
-    }
 
     return (
-        <div>
-            <div className="hamburger" onClick={toggleHamburger}>
+        <div className="navigation">
+            <button
+                className="hamburger"
+                onClick={() => setHamburgerOpen(prev => !prev)}
+                aria-label="Menu"
+                type="button"
+            >
                 <Hamburger />
-            </div>
-            <div>
-                <ul className={`hamburgerList ${hamburgerOpen ? "is-open" : "is-closed"}`}>
-                    <ul className='navList'>
-                       <li>Merken</li>
-                       <li> Plattegrond</li>
-                        <li>Over ons</li>
-                        <li>Contact</li>
+            </button>
+
+            <ul className={`hamburgerList ${hamburgerOpen ? "is-open" : "is-closed"}`}>
+                <li>
+                    <ul className="navList">
+                        <li>
+                            <NavLink to="/contact" onClick={() => setHamburgerOpen(false)}>
+                                Contact
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/about" onClick={() => setHamburgerOpen(false)}>
+                                Over ons
+                            </NavLink>
+                        </li>
                     </ul>
-                    <p>volg ons op:</p>
-                    <li className="socialElement">
-                        <img src={insta} alt="volg ons op instagram" />
-                    </li>
-                    <li className="socialElement">
-                        <img src={facebook} alt="volg ons op facebook" />
-                    </li>
-                    <li className="socialElement">
-                        <img src={pinterest} alt="volg ons op pinterest" />
-                    </li>
-                    <li className="socialElement">
-                        <img src={whatsapp} alt="contact ons op facebook" />
-                    </li>
-                </ul>
-            </div>
+                </li>
+
+                <li>
+                    <p>Volg ons op:</p>
+                    <SocialsComponent />
+                </li>
+            </ul>
         </div>
-    )
+    );
 }
