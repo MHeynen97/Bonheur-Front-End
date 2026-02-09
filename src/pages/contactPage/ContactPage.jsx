@@ -1,29 +1,41 @@
+import './ContactPage.css'
 import SocialsComponent from "../../components/socialsComponent/SocialsComponent.jsx";
 
 function ContactPage() {
-
     return (
-        <>
-            <h1>Contact Us</h1>
-            <div className="contact-page">
-                <p>
-                    <table>
-                        <caption>
-                            <h2>Openingstijden</h2>
-                        </caption>
-                        <tbody>
+        <div className="contact-page">
+            <section className="contact-section">
+                <h2 className="contact-heading">Openingstijden</h2>
+                <table className="contact-table">
+                    <tbody>
+                    <tr>
                         <th scope="row">Dinsdag t/m Zaterdag</th>
-                        <td>09:30-17:30 uur</td>
-                        </tbody>
-                    </table>
+                        <td>09:30 – 17:30 uur</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section className="contact-section">
+                <h2 className="contact-heading">Winkeladres</h2>
 
-                </p>
-                <div>
-                    <SocialsComponent/>
-                </div>
-            </div>
-        </>
-    )
+                <ul className="contact-list">
+                    <li>Woldpromenade 20</li>
+                    <li>8331 JG Steenwijk</li>
+                </ul>
+            </section>
+            <section className="contact-section">
+                <h2 className="contact-heading">Contact</h2>
+
+                <ul className="contact-list">
+                    <li>Telefoon: 0521‑519189</li>
+                    <li>Email: willemijn@willemijnbonheur.nl</li>
+                </ul>
+            </section>
+            <section className="contact-section contact-socials">
+                <SocialsComponent />
+            </section>
+        </div>
+    );
 }
 
 export default ContactPage;
