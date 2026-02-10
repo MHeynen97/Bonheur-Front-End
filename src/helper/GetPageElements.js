@@ -1,6 +1,7 @@
 import axios from "axios";
 
-function GetPageElements({ token }) {
+function GetPageElements() {
+    const token = localStorage.getItem("accessToken");
     const url = 'https://novi-backend-api-wgsgz.ondigitalocean.app/api/paginaElementen'
     try{
         const response = axios.get(url, {
