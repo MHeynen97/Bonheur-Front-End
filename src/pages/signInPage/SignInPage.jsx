@@ -1,5 +1,5 @@
 import './SignInPage.css';
-import {useContext} from "react";
+import {useContext, useState} from "react";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import axios from "axios";
 
@@ -7,6 +7,8 @@ const url = 'https://novi-backend-api-wgsgz.ondigitalocean.app/api/login';
 
 function SignInPage() {
     const {login} = useContext(AuthContext);
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -14,8 +16,8 @@ function SignInPage() {
         try{
             const response = await axios.post(url,
             {
-                    password: "",
-                    email: ""
+                    email: email,
+                    password: password,
                 },{
                     headers:{
                     "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc"
@@ -35,10 +37,19 @@ function SignInPage() {
             <form onSubmit={handleSubmit}>
                 <p>
                     <label htmlFor="email">email</label>
-                    <input>
-                    </input>
+                    <input
+                        type="email"
+                        id="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
                     <label htmlFor="password">password</label>
-                    <input></input>
+                    <input
+                        type="password"
+                        id="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
                 </p>
                 <button type="submit">Sign In</button>
             </form>
