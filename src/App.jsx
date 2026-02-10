@@ -3,14 +3,19 @@ import Brands from './pages/brandPage/BrandPage.jsx';
 import BrandsDetails from './pages/brandPageDetails/BrandPageDetails.jsx';
 import Contact from './pages/contactPage/ContactPage.jsx';
 import About from './pages/aboutPage/AboutPage.jsx';
-import { Route, Routes, NavLink, useNavigate } from 'react-router-dom';
+import SignIn from './pages/signInPage/SignInPage.jsx';
+import Edit from './pages/editPage/EditPage.jsx';
+import {Route, Routes, NavLink, useNavigate, Navigate} from 'react-router-dom';
 
 import logoBanner from './assets/logo-groot.svg';
 import './App.css';
 import Navigation from "./components/navigationComponent/Navigation.jsx";
+//import {useContext} from "react";
+import AuthContext from "./context/AuthContext.jsx";
 
 function App() {
     const navigate = useNavigate();
+    const {isAuthenticated} =true;
 
     return (
         <>
@@ -48,6 +53,8 @@ function App() {
                         </li>
                     </ul>
                     <Navigation />
+
+                    <SignIn />
                 </div>
             </nav>
 
@@ -58,6 +65,8 @@ function App() {
                     <Route path="/merken/:id" element={<BrandsDetails />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/about" element={<About />} />
+                    <Route path="/signin" element={<SignIn />} />
+                    <Route path="/edit" element={isAuthenticated? <Edit /> : <Navigate to={'/signin'} /> } />
                 </Routes>
             </main>
         </>
