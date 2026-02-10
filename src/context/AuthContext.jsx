@@ -1,5 +1,8 @@
-import {useEffect, useState} from "react";
+import {createContext, useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
+
+// eslint-disable-next-line react-refresh/only-export-components
+export const AuthContext = createContext({});
 
 function AuthContextProvider({ children }) {
     const [authState, setAuthState] = useState({
@@ -9,10 +12,14 @@ function AuthContextProvider({ children }) {
     })
     const navigate = useNavigate();
 
-    function login(){
+    function login(userDetails) {
+        localStorage.setItem('accessToken', userDetails.token );
         setAuthState({
             isAuth: true,
-            user: 'test',
+            user: {
+                email: userDetails.user.email,
+                roles: userDetails.user.roles,
+            },
             status: 'logged in',
         });
         navigate('/Edit')
@@ -37,6 +44,7 @@ function AuthContextProvider({ children }) {
     useEffect(() => {
         // check of er nog een token in Local Storage staat
         // ZO JA: haal dan de nieuwe data op en zet deze in de state:
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setAuthState({
             user: {
                 username: 'Piet',
