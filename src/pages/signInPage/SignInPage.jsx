@@ -29,7 +29,6 @@ function SignInPage() {
         catch(error){
             console.error(error);
         }
-        //login();
     }
     return (
         <div className="SignInPage">

@@ -1,6 +1,8 @@
 import {createContext, useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {jwtDecode} from "jwt-decode";
+import isTokenValid from "../helper/isTokenValid.js";
+import getPageElements from "../helper/getPageElements.js";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext({});
@@ -14,27 +16,39 @@ function AuthContextProvider({ children }) {
 
     useEffect(() => {
         const token = localStorage.getItem("accessToken");
-        if(token) {
+        if (token) {
             const decodedToken = jwtDecode(token);
             console.log(decodedToken);
-        }
-        // check of er nog een token in Local Storage staat
-        // ZO JA: haal dan de nieuwe data op en zet deze in de state:
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setAuthState({
-            user: {
-                username: 'Piet',
-                email: 'pieter@gmail.com',
-                id: 23,
-            },
-            status: 'done',
-        });
 
-        // ZO NEE:
-        setAuthState({
-            user: null,
-            status: 'done',
-        });
+            //Check op geldigheid token
+            if (isTokenValid(decodedToken)) {
+                getPageElements(token);
+                // eslint-disable-next-line react-hooks/set-state-in-effect
+                setAuthState({
+                    isAuth: true,
+                    user: {
+                        email: decodedToken.email,
+                        roles: decodedToken.role,
+                    },
+                    status: 'done',
+                })
+            }
+            else
+            {
+              setAuthState({
+                  ...authState,
+                  status: 'done',
+              })
+            }
+        }
+        else{
+            {
+                setAuthState({
+                    ...authState,
+                    status: 'done',
+                })
+            }
+        }
     }, []);
 
     const navigate = useNavigate();
@@ -47,7 +61,7 @@ function AuthContextProvider({ children }) {
                 email: userDetails.user.email,
                 roles: userDetails.user.roles,
             },
-            status: 'logged in',
+            status: 'done',
         });
         navigate('/Edit')
     }
@@ -58,7 +72,7 @@ function AuthContextProvider({ children }) {
         setAuthState({
             isAuth: false,
             user: null,
-            status: 'pending',
+            status: 'done',
         });
         navigate('/')
     }
@@ -71,6 +85,7 @@ function AuthContextProvider({ children }) {
     };
 
 
+
     return (
         <AuthContext.Provider value={data}>
             {authState.status === 'pending'
@@ -79,6 +94,7 @@ function AuthContextProvider({ children }) {
             }
         </AuthContext.Provider>
     );
+
 }
 
 export default AuthContextProvider;

@@ -31,6 +31,11 @@ export default function Navigation() {
                                 Over ons
                             </NavLink>
                         </li>
+                        <li>
+                            <NavLink to="/signin" onClick={() => setHamburgerOpen(false)}>
+                                Login
+                            </NavLink>
+                        </li>
                     </ul>
                 </li>
 
