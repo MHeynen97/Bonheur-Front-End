@@ -1,54 +1,61 @@
-import {useContext, useEffect, useState} from "react";
-import {useNavigate} from "react-router-dom";
-import {AuthContext} from "../../context/AuthContext.jsx";
+import { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext.jsx";
 import getPageElements from "../../helper/getPageElements.js";
 
-function EditComponent({items, element, as: Tag = "section", className = ""}) {
-    const {isAuth} = useContext(AuthContext);
+function EditComponent({ element, as: Tag = "section", className = "" }) {
+    const { isAuth } = useContext(AuthContext);
     const navigate = useNavigate();
 
-    const [items, setItems] = useState([]);
+    const [pageElements, setPageElements] = useState([]);
     const [status, setStatus] = useState("idle"); // idle | loading | error
-
+    const [error, setError] = useState(null);
 
     useEffect(() => {
+        // Als je NIET ingelogd bent: je wilt nog steeds de content kunnen zien,
+        // maar dan haal je het meestal via een public endpoint op.
+        // Omdat jouw helper nu auth gebruikt, doen we dit:
         if (!isAuth) {
-            setItems([]);
+            setPageElements([]);
+            setStatus("idle");
             return;
         }
 
         let cancelled = false;
 
         async function load() {
-            setStatus("loading");
-            const data = await getPageElements();
-            if (!cancelled) {
-                setItems(data);
-                setStatus("idle");
+            try {
+                setStatus("loading");
+                setError(null);
+                const data = await getPageElements();
+                if (!cancelled) {
+                    setPageElements(Array.isArray(data) ? data : []);
+                    setStatus("idle");
+                }
+            } catch (e) {
+                if (!cancelled) {
+                    setError(e);
+                    console.log(error);
+                    setStatus("error");
+                }
             }
         }
 
         load();
-
-        return () => {
-            cancelled = true;
-        };
+        return () => { cancelled = true; };
     }, [isAuth]);
 
-
     const contentItem =
-        items.find((item) => item.element === element) ?? null;
+        pageElements.find((item) => item.element === element) ?? null;
 
     function handleEdit() {
         navigate(`/edit?element=${encodeURIComponent(element)}`);
     }
 
-    if (status === "loading") {
-        return <p>Content laden…</p>;
-    }
+    if (status === "loading") return <p>Content laden…</p>;
+    if (status === "error") return <p>Er ging iets mis bij laden.</p>;
 
     return (
-
         <div className={`editable-block ${className}`}>
             <Tag className="editable-block__content">
                 {contentItem?.text ?? ""}
@@ -67,3 +74,5 @@ function EditComponent({items, element, as: Tag = "section", className = ""}) {
         </div>
     );
 }
+
+export default EditComponent;

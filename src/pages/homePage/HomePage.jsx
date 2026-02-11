@@ -1,10 +1,10 @@
-import EditableContent from "../../components/editableContent/EditableContent.jsx";
+import EditComponent from "../../components/editComponent/EditComponent.jsx";
 
 function HomePage() {
     return (
         <>
-            <EditableContent element="homeTextSeasonal" as="section" />
-            <EditableContent element="quote" as="blockquote" />
+            <EditComponent element="homeTextSeasonal" as="section" />
+            <EditComponent element="quote" as="blockquote" />
 
             <h2>Stylist met een winkel</h2>
             <section>
