@@ -1,0 +1,81 @@
+.editPage-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+    display: grid;
+    gap: 20px;
+}
+
+.editPage-container h1 {
+    margin: 0;
+    color: #A0BDB2;
+    font-weight: 600;
+}
+
+/*TEXT BOX*/
+.editPage-container textarea {
+    width: 100%;
+    min-height: 180px;
+
+    padding: 16px 18px;
+    border-radius: 16px;
+
+    background: #EBECEC;
+    color: #232F23;
+    border: 1px solid #ccc;
+
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+.editPage-container textarea:focus {
+    outline: none;
+    border-color: #A0BDB2;
+}
+
+/* BUTTONS */
+.edit-state-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+.edit-state-buttons button {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: #EBECEC;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: transform 160ms ease, background 160ms ease;
+}
+
+.edit-state-buttons button:last-child {
+    background: #A0BDB2;
+    color: #232F23;
+    border-color: rgba(35, 47, 35, 0.25);
+}
+
+.edit-state-buttons button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.edit-state-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ERROR */
+.editPage-container p {
+    margin: 0;
+}

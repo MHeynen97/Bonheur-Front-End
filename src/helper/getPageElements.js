@@ -1,15 +1,15 @@
 import axios from "axios";
 
-function GetPageElements() {
-    const token = localStorage.getItem("accessToken");
-    const url = 'https://novi-backend-api-wgsgz.ondigitalocean.app/api/paginaElementen'
+async function getPageElements() {
+    const url = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/paginaElementen";
+
     try {
-        const response = axios.get(url, {
+        const response = await axios.get(url, {
             headers: {
-                'novi-education-project-id': 'b1613c9a-2cbd-4ce0-9778-476a8238eddc',
-                'Authorization': 'Bearer ' + token
-            }
-        })
+                "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
+            },
+        });
+
         return response.data;
     } catch (err) {
         console.log(err);
@@ -17,5 +17,4 @@ function GetPageElements() {
     }
 }
 
-
-export default GetPageElements;
+export default getPageElements;

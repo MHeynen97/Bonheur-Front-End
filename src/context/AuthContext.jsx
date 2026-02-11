@@ -58,7 +58,7 @@ function AuthContextProvider({children}) {
             },
             status: 'done',
         });
-        navigate('/Edit')
+        navigate('/')
     }
 
     function logout() {

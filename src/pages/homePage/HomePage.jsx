@@ -1,28 +1,34 @@
-function HomePage() {
+import EditComponent from "../../components/editComponent/EditComponent.jsx";
+import "./HomePage.css"
 
+function HomePage() {
     return (
         <>
-            <section>Uw stijl zegt alles over uzelf. Ontdekken wat echt bij u past uit het enorme aanbod: dat is een
-                hele kunst. Met meer dan 15 jaar ervaring kent Willemijn Bonheur alle stijlen en merken. Zij herkent uw
-                vragen en verrast u met ideeën en combinaties waar u zelf nog niet aan had gedacht. Gedegen advies, een
-                stijlvolle winkel en scherp oog en oor voor klantwensen. Maak kennis met de bijzondere kwaliteiten van
-                Willemijn Bonheur!
+            {/*afbeeldingen toevoegen*/}
+            <section className="home-banner-content">
+                <blockquote className="home-quote">
+                    <EditComponent element="Quote" as="blockquote" />
+                </blockquote>
+                <div className="home-seasonal">
+                    <EditComponent element="Home tekst seasonal" as="section" />
+                </div>
             </section>
-            <blockquote>Woongeluk hangt af van kleine details, de juiste kleuren en harmonieuze dessins.
-            </blockquote>
+
+            <section className="over-section">
             <h2>Stylist met een winkel</h2>
-            <section>Als interieur decorateur neem ik u graag persoonlijk mee op ontdekkingsreis. Samen onderzoeken we
-                hoe uw woongeluk eruit ziet. Wat de kracht is van details. De verrassing van contrast in stijlen. Het
-                bijzondere effect van harmonieuze dessins. Zodat u bij binnenkomst voelt: ja, dit is míjn woonkamer,
-                míjn slaapkamer, míjn keuken. En van niemand anders.
+                <p>
+                    Als interieur decorateur neem ik u graag persoonlijk mee op ontdekkingsreis...
+                </p>
             </section>
-            <h2>Sterke merken</h2>
-            <section>Merken zijn net mensen. Elk een eigen signatuur. De een brengt rust en warmte, de ander verrast en
-                prikkelt. Laat u inspireren door te combineren!
+
+            <section className="merken-section">
+                <h2>Sterke merken</h2>
+                <p>
+                    Merken zijn net mensen. Elk een eigen signatuur...
+                </p>
             </section>
-            <div className="brand-card-container"></div>
         </>
-    )
+    );
 }
 
 export default HomePage;
