@@ -7,10 +7,10 @@ function HomePage() {
             {/*afbeeldingen toevoegen*/}
             <section className="home-banner-content">
                 <blockquote className="home-quote">
-                    <EditComponent element="quote" as="blockquote" />
+                    <EditComponent element="Quote" as="blockquote" />
                 </blockquote>
                 <div className="home-seasonal">
-                    <EditComponent element="homeTextSeasonal" as="section" />
+                    <EditComponent element="Home tekst seasonal" as="section" />
                 </div>
             </section>
 

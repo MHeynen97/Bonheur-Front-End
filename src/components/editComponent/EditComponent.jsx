@@ -13,21 +13,13 @@ function EditComponent({ element, as: Tag = "section", className = "" }) {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        // Als je NIET ingelogd bent: je wilt nog steeds de content kunnen zien,
-        // maar dan haal je het meestal via een public endpoint op.
-        // Omdat jouw helper nu auth gebruikt, doen we dit:
-        if (!isAuth) {
-            setPageElements([]);
-            setStatus("idle");
-            return;
-        }
-
         let cancelled = false;
 
         async function load() {
             try {
                 setStatus("loading");
                 setError(null);
+
                 const data = await getPageElements();
                 if (!cancelled) {
                     setPageElements(Array.isArray(data) ? data : []);
@@ -44,7 +36,7 @@ function EditComponent({ element, as: Tag = "section", className = "" }) {
 
         load();
         return () => { cancelled = true; };
-    }, [isAuth]);
+    }, [element]);
 
     const contentItem =
         pageElements.find((item) => item.element === element) ?? null;
