@@ -6,7 +6,7 @@ import SocialsComponent from "../socialsComponent/SocialsComponent.jsx";
 import {AuthContext} from "../../context/AuthContext.jsx";
 
 export default function Navigation() {
-    const { isAuth, logout } = useContext(AuthContext);
+    const {isAuth, logout} = useContext(AuthContext);
     const navigate = useNavigate();
     const [hamburgerOpen, setHamburgerOpen] = React.useState(false);
 
@@ -41,25 +41,24 @@ export default function Navigation() {
                     <p>Volg ons op:</p>
                     <SocialsComponent/>
                 </li>
-            </ul>
-
-            {isAuth ?
-                <button
-                    type="button"
-                    onClick={logout}
-                >
-                    Log uit
-                </button>
-                :
-                <div>
+                {isAuth ? (
                     <button
                         type="button"
+                        className="auth-button logout"
+                        onClick={logout}
+                    >
+                        Log uit
+                    </button>
+                ) : (
+                    <button
+                        type="button"
+                        className="auth-button login"
                         onClick={() => navigate('/signin')}
                     >
                         Log in
                     </button>
-                </div>
-            }
+                )}
+            </ul>
         </div>
     );
 }
