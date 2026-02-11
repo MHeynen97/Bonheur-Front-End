@@ -2,7 +2,6 @@ import {createContext, useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {jwtDecode} from "jwt-decode";
 import isTokenValid from "../helper/isTokenValid.js";
-import getPageElements from "../helper/getPageElements.js";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext({});
@@ -22,7 +21,6 @@ function AuthContextProvider({children}) {
 
             //Check op geldigheid token
             if (isTokenValid(decodedToken)) {
-                getPageElements(token);
                 // eslint-disable-next-line react-hooks/set-state-in-effect
                 setAuthState({
                     isAuth: true,
