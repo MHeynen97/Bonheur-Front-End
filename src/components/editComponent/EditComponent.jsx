@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import getPageElements from "../../helper/getPageElements.js";
+import "./EditComponent.css"
 
 function EditComponent({ element, as: Tag = "section", className = "" }) {
     const { isAuth } = useContext(AuthContext);
@@ -57,14 +58,14 @@ function EditComponent({ element, as: Tag = "section", className = "" }) {
 
     return (
         <div className={`editable-block ${className}`}>
-            <Tag className="editable-block__content">
+            <Tag className="editable-block-content">
                 {contentItem?.text ?? ""}
             </Tag>
 
             {isAuth && (
                 <button
                     type="button"
-                    className="editable-block__editbtn"
+                    className="editable-block-edit-button"
                     onClick={handleEdit}
                     aria-label={`Bewerk content: ${element}`}
                 >

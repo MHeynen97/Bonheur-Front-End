@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import getPageElements from "../../helper/getPageElements.js";
 import patchPageElement from "../../helper/patchPageElement.js";
+import "./EditPage.css"
 
 function EditPage() {
     const { isAuth } = useContext(AuthContext);
@@ -60,7 +61,7 @@ function EditPage() {
     if (!current) return <p>Element niet gevonden: {elementKey}</p>;
 
     return (
-        <div>
+        <div className="editPage-container">
             <h1>Bewerk: {elementKey}</h1>
 
             <textarea
@@ -70,7 +71,7 @@ function EditPage() {
                 style={{ width: "100%" }}
             />
 
-            <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
+            <div className="edit-state-buttons" style={{ marginTop: 12, display: "flex", gap: 8 }}>
                 <button onClick={() => navigate(-1)} type="button">
                     Annuleren
                 </button>

@@ -1,0 +1,82 @@
+/* Wrapper om de edit-knop te kunnen positioneren */
+.editable-block {
+    position: relative;
+    display: block;
+
+    /* card look (in lijn met je site) */
+    padding: 18px 18px 56px 18px;
+    color: #EBECEC;
+}
+
+/* Content binnen het block */
+.editable-block-content {
+    margin: 0; /* voorkomt rare extra margins bij blockquote/section */
+    line-height: 1.7;
+}
+
+/* De edit knop: rechtsonder, duidelijk zichtbaar */
+.editable-block-edit-button {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px; /* pill */
+    border: 1px solid rgba(35, 47, 35, 0.25);
+
+    background: #A0BDB2;
+    color: #232F23;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+
+    /* modern “floating” effect */
+    box-shadow:
+            0 10px 24px rgba(0, 0, 0, 0.35),
+            0 0 0 3px rgba(160, 189, 178, 0.18);
+
+    transition:
+            transform 160ms ease,
+            box-shadow 160ms ease,
+            filter 160ms ease;
+}
+
+/* Hover: meer “pop” */
+.editable-block__editbtn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+    box-shadow:
+            0 14px 30px rgba(0, 0, 0, 0.40),
+            0 0 0 4px rgba(160, 189, 178, 0.22);
+}
+
+/* Toetsenbord toegankelijkheid */
+.editable-block__editbtn:focus-visible {
+    outline: none;
+    box-shadow:
+            0 14px 30px rgba(0, 0, 0, 0.40),
+            0 0 0 4px rgba(160, 189, 178, 0.35),
+            0 0 0 7px rgba(235, 236, 236, 0.15);
+}
+
+/* Optioneel: alleen zichtbaar bij hover (maar nog steeds toegankelijk)
+   -> zet deze AAN als je de knop subtieler wil maken */
+.editable-block__editbtn {
+    opacity: 0.95;
+}
+.editable-block:hover .editable-block__editbtn {
+    opacity: 1;
+}
+
+/* Responsive: iets kleiner op mobiel */
+@media (max-width: 520px) {
+    .editable-block {
+        padding: 16px 16px 54px 16px;
+    }
+    .editable-block__editbtn {
+        right: 12px;
+        bottom: 12px;
+        height: 38px;
+    }
+}

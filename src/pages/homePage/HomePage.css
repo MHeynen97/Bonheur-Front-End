@@ -86,6 +86,7 @@
 .merken-section {
     display: grid;
     gap: 12px;
+    padding: 18px 18px 56px 18px;
 }
 
 .over-section h2,
