@@ -1,14 +1,14 @@
 import './BrandCardComponent.css'
 import {useNavigate} from 'react-router-dom';
-import merkTest from '../../assets/merk-test.png';
 
 export default function BrandCardComponent({brand}) {
     const navigate = useNavigate();
     const id = brand.merkId;
+    const image = brand.logo;
 
     return (
         <div className="brandCard" onClick={() => navigate(`/merken/${id}`)}>
-            <img src={merkTest} alt="merkLogoTest"/>
+            <img className="brand-logo" src={image} alt="merkLogoTest"/>
             <br/>
             <p>
                 {brand.merkNaam}
