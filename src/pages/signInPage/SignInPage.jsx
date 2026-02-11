@@ -1,6 +1,6 @@
 import './SignInPage.css';
 import {useContext, useState} from "react";
-import { AuthContext } from "../../context/AuthContext.jsx";
+import {AuthContext} from "../../context/AuthContext.jsx";
 import axios from "axios";
 
 const url = 'https://novi-backend-api-wgsgz.ondigitalocean.app/api/login';
@@ -13,23 +13,23 @@ function SignInPage() {
     async function handleSubmit(e) {
         e.preventDefault();
 
-        try{
+        try {
             const response = await axios.post(url,
-            {
+                {
                     email: email,
                     password: password,
-                },{
-                    headers:{
-                    "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc"
+                }, {
+                    headers: {
+                        "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc"
                     }
                 });
             login(response.data);
             console.log(response)
-        }
-        catch(error){
+        } catch (error) {
             console.error(error);
         }
     }
+
     return (
         <div className="SignInPage">
             <h1>Sign In</h1>

@@ -1,6 +1,6 @@
 import "./Navigation.css";
 import React from "react";
-import { NavLink } from "react-router-dom";
+import {NavLink} from "react-router-dom";
 import Hamburger from "../hamburgerComponent/Hamburger.jsx";
 import SocialsComponent from "../socialsComponent/SocialsComponent.jsx";
 
@@ -15,7 +15,7 @@ export default function Navigation() {
                 aria-label="Menu"
                 type="button"
             >
-                <Hamburger />
+                <Hamburger/>
             </button>
 
             <ul className={`hamburgerList ${hamburgerOpen ? "is-open" : "is-closed"}`}>
@@ -41,7 +41,7 @@ export default function Navigation() {
 
                 <li>
                     <p>Volg ons op:</p>
-                    <SocialsComponent />
+                    <SocialsComponent/>
                 </li>
             </ul>
         </div>

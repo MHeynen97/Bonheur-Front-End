@@ -1,6 +1,6 @@
 import './ContactPage.css';
 import SocialsComponent from "../../components/socialsComponent/SocialsComponent.jsx";
-import { useState } from "react";
+import {useState} from "react";
 import axios from "axios";
 
 function ContactPage() {
@@ -71,7 +71,7 @@ function ContactPage() {
                         <li>Email: willemijn@willemijnbonheur.nl</li>
                     </ul>
                     <section className="contact-section contact-socials">
-                        <SocialsComponent />
+                        <SocialsComponent/>
                     </section>
                 </section>
                 <section className="contact-section nieuwsbrief contact-col">

@@ -11,11 +11,11 @@ import logoBanner from './assets/logo-groot.svg';
 import './App.css';
 import Navigation from "./components/navigationComponent/Navigation.jsx";
 import {useContext} from "react";
-import { AuthContext } from "./context/AuthContext.jsx";
+import {AuthContext} from "./context/AuthContext.jsx";
 
 function App() {
     const navigate = useNavigate();
-    const {isAuth} =useContext(AuthContext);
+    const {isAuth} = useContext(AuthContext);
 
     return (
         <>
@@ -26,14 +26,14 @@ function App() {
                         className="main-button"
                         aria-label="Ga naar home"
                     >
-                        <img className="logo" src={logoBanner} alt="Logo Bonheur" />
+                        <img className="logo" src={logoBanner} alt="Logo Bonheur"/>
                     </button>
 
                     <ul className="navbar-nav">
                         <li>
                             <NavLink
                                 to="/"
-                                className={({ isActive }) =>
+                                className={({isActive}) =>
                                     isActive ? "active-link" : "default-link"
                                 }
                             >
@@ -44,7 +44,7 @@ function App() {
                         <li>
                             <NavLink
                                 to="/merken"
-                                className={({ isActive }) =>
+                                className={({isActive}) =>
                                     isActive ? "active-link" : "default-link"
                                 }
                             >
@@ -52,19 +52,19 @@ function App() {
                             </NavLink>
                         </li>
                     </ul>
-                    <Navigation />
+                    <Navigation/>
                 </div>
             </nav>
 
             <main>
                 <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/merken" element={<Brands />} />
-                    <Route path="/merken/:id" element={<BrandsDetails />} />
-                    <Route path="/contact" element={<Contact />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/signin" element={<SignIn />} />
-                    <Route path="/edit" element={isAuth? <Edit /> : <Navigate to={'/signin'} /> } />
+                    <Route path="/" element={<Home/>}/>
+                    <Route path="/merken" element={<Brands/>}/>
+                    <Route path="/merken/:id" element={<BrandsDetails/>}/>
+                    <Route path="/contact" element={<Contact/>}/>
+                    <Route path="/about" element={<About/>}/>
+                    <Route path="/signin" element={<SignIn/>}/>
+                    <Route path="/edit" element={isAuth ? <Edit/> : <Navigate to={'/signin'}/>}/>
                 </Routes>
             </main>
         </>

@@ -7,7 +7,7 @@ import getPageElements from "../helper/getPageElements.js";
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext({});
 
-function AuthContextProvider({ children }) {
+function AuthContextProvider({children}) {
     const [authState, setAuthState] = useState({
         isAuth: false,
         user: null,
@@ -32,16 +32,13 @@ function AuthContextProvider({ children }) {
                     },
                     status: 'done',
                 })
+            } else {
+                setAuthState({
+                    ...authState,
+                    status: 'done',
+                })
             }
-            else
-            {
-              setAuthState({
-                  ...authState,
-                  status: 'done',
-              })
-            }
-        }
-        else{
+        } else {
             {
                 setAuthState({
                     ...authState,
@@ -54,7 +51,7 @@ function AuthContextProvider({ children }) {
     const navigate = useNavigate();
 
     function login(userDetails) {
-        localStorage.setItem('accessToken', userDetails.token );
+        localStorage.setItem('accessToken', userDetails.token);
         setAuthState({
             isAuth: true,
             user: {
@@ -66,7 +63,7 @@ function AuthContextProvider({ children }) {
         navigate('/Edit')
     }
 
-    function logout(){
+    function logout() {
         localStorage.removeItem('accessToken');
         console.log("logout");
         setAuthState({
@@ -83,7 +80,6 @@ function AuthContextProvider({ children }) {
         login: login,
         logout: logout,
     };
-
 
 
     return (
