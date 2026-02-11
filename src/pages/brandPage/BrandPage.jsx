@@ -12,10 +12,10 @@ function BrandPage() {
     const [selectedBrand, setSelectedBrand] = useState(null);
 
     useEffect(() => {
-        async function fetchBrands(){
+        async function fetchBrands() {
             setLoading(true);
             setError('');
-            try{
+            try {
                 const result = await axios.get(
                     "https://novi-backend-api-wgsgz.ondigitalocean.app/api/merken",
 
@@ -23,17 +23,16 @@ function BrandPage() {
                         headers: {
                             "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
                         },
-                });
+                    });
                 setBrands(result.data);
-            }
-            catch(error){
+            } catch (error) {
                 console.log(error);
                 setError('Merken ophalen is mislukt.');
-            }
-            finally {
+            } finally {
                 setLoading(false);
             }
         }
+
         fetchBrands();
     }, []);
 
@@ -45,8 +44,8 @@ function BrandPage() {
 
                 <div className="search-bar-container">
                     <SearchBarComponent
-                    onResult={(merk) =>setSelectedBrand(merk)}
-                    onClear ={() => setSelectedBrand(null)}/>
+                        onResult={(merk) => setSelectedBrand(merk)}
+                        onClear={() => setSelectedBrand(null)}/>
                 </div>
 
                 {loading && <p>Bezig met laden...</p>}
@@ -55,28 +54,27 @@ function BrandPage() {
                 {/*Als er gezocht wordt naar een merk*/}
                 {selectedBrand ? (
                     <div className="brandcards-grid">
-                        <BrandCardComponent brand={selectedBrand} />
+                        <BrandCardComponent brand={selectedBrand}/>
                     </div>
                 ) : (
                     // standaard alle merken tonen
                     brands.length > 0 ? (
-                    <div className="brandcards-grid">
-                        {brands.map((brand) => (
-                            <BrandCardComponent
-                                key={brand.merkId}  // kies een stabiele key
-                                brand={brand}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <p>Geen merken gevonden.</p>
-                )
+                        <div className="brandcards-grid">
+                            {brands.map((brand) => (
+                                <BrandCardComponent
+                                    key={brand.merkId}  // kies een stabiele key
+                                    brand={brand}
+                                />
+                            ))}
+                        </div>
+                    ) : (
+                        <p>Geen merken gevonden.</p>
+                    )
                 )}
             </div>
         </section>
     );
 }
-
 
 
 export default BrandPage;

@@ -1,10 +1,13 @@
 import "./Navigation.css";
-import React from "react";
-import { NavLink } from "react-router-dom";
+import React, {useContext} from "react";
+import {NavLink, useNavigate} from "react-router-dom";
 import Hamburger from "../hamburgerComponent/Hamburger.jsx";
 import SocialsComponent from "../socialsComponent/SocialsComponent.jsx";
+import {AuthContext} from "../../context/AuthContext.jsx";
 
 export default function Navigation() {
+    const {isAuth, logout} = useContext(AuthContext);
+    const navigate = useNavigate();
     const [hamburgerOpen, setHamburgerOpen] = React.useState(false);
 
     return (
@@ -15,7 +18,7 @@ export default function Navigation() {
                 aria-label="Menu"
                 type="button"
             >
-                <Hamburger />
+                <Hamburger/>
             </button>
 
             <ul className={`hamburgerList ${hamburgerOpen ? "is-open" : "is-closed"}`}>
@@ -36,8 +39,25 @@ export default function Navigation() {
 
                 <li>
                     <p>Volg ons op:</p>
-                    <SocialsComponent />
+                    <SocialsComponent/>
                 </li>
+                {isAuth ? (
+                    <button
+                        type="button"
+                        className="auth-button logout"
+                        onClick={logout}
+                    >
+                        Log uit
+                    </button>
+                ) : (
+                    <button
+                        type="button"
+                        className="auth-button login"
+                        onClick={() => navigate('/signin')}
+                    >
+                        Log in
+                    </button>
+                )}
             </ul>
         </div>
     );

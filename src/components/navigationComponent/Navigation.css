@@ -71,3 +71,32 @@
     max-width: 40px;
     display: block;
 }
+
+/*AUTHENTICATION BUTTONS*/
+.auth-button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #A0BDB2;
+    color: #232F23;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.auth-button:hover {
+    background: #B6CEC5;
+    transform: translateY(-1px);
+}
+
+.auth-button.logout {
+    background: transparent;
+    color: #EBECEC;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.auth-button.logout:hover {
+    background: rgba(255, 255, 255, 0.08);
+}

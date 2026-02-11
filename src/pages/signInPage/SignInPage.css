@@ -1,0 +1,25 @@
+.signin-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.signin-card {
+    padding: 32px;
+}
+
+.signin-card .nieuwsbrief-form {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.signin-card .nieuwsbrief-form input {
+    border-radius: 12px;
+    border-right: 1px solid #ccc;
+}
+
+.signin-card .nieuwsbrief-form button {
+    border-radius: 12px;
+    border-left: 1px solid #ccc;
+    margin-top: 8px;
+}

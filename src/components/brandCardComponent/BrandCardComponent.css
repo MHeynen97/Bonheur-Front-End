@@ -1,7 +1,8 @@
-h1{
+h1 {
     color: #A0BDB2;
 }
-.brandCard{
+
+.brandCard {
     display: inline-block;
     padding: 10px;
     border: #242424 solid 3px;
@@ -11,6 +12,6 @@ h1{
     width: fit-content;
 }
 
-img{
+img {
     max-width: 150px;
 }

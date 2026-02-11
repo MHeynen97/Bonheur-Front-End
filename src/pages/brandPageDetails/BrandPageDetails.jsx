@@ -1,9 +1,8 @@
 import {useParams} from "react-router-dom";
 
 
-
 function BrandPageDetails() {
-    const{ merkNaam} = useParams();
+    const {merkNaam} = useParams();
 
     return (
         <>

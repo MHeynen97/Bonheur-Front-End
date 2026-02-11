@@ -1,83 +1,83 @@
 /* RESET */
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html,
 body,
 #root {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  background-color: #232F23;
-  color: #EBECEC;
-  overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #232F23;
+    color: #EBECEC;
+    overflow-x: hidden;
 }
 
 /* NAVBAR */
 .main-navigation {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  background-color: #232F23;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: #232F23;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 .inner-nav-container {
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 /* LOGO */
 .main-button {
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
 }
 
 .logo {
-  height: 110px;
-  width: auto;
-  display: block;
+    height: 110px;
+    width: auto;
+    display: block;
 }
 
 /* NAV LINKS */
 .navbar-nav {
-  display: flex;
-  align-items: center;
-  gap: 48px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .navbar-nav a {
-  color: #A0BDB2;
-  text-decoration: none;
-  font-weight: 500;
-  padding: 8px 4px;
+    color: #A0BDB2;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 4px;
 }
 
 .navbar-nav a:hover {
-  color: #EBECEC;
+    color: #EBECEC;
 }
 
 .active-link {
-  border-bottom: 2px solid #A0BDB2;
+    border-bottom: 2px solid #A0BDB2;
 }
 
 /* MAIN */
 main {
-  padding-top: 132px;
-  min-height: calc(100dvh - 132px);
-  padding-left: 20px;
-  padding-right: 20px;
+    padding-top: 132px;
+    min-height: calc(100dvh - 132px);
+    padding-left: 20px;
+    padding-right: 20px;
 }
