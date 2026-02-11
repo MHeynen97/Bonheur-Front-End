@@ -31,29 +31,33 @@ function SignInPage() {
     }
 
     return (
-        <div className="SignInPage">
-            <h1>Sign In</h1>
-            <form onSubmit={handleSubmit}>
-                <p>
-                    <label htmlFor="email">email</label>
+        <div className="signin-page">
+            <section className="contact-section nieuwsbrief signin-card">
+                <h2 className="contact-heading">Inloggen</h2>
+
+                <form className="nieuwsbrief-form" onSubmit={handleSubmit}>
                     <input
                         type="email"
-                        id="email"
+                        placeholder="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        required
                     />
-                    <label htmlFor="password">password</label>
+
                     <input
                         type="password"
-                        id="password"
+                        placeholder="wachtwoord"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        required
                     />
-                </p>
-                <button type="submit">Sign In</button>
-            </form>
+
+                    <button type="submit">Sign in</button>
+                </form>
+            </section>
         </div>
     );
+
 }
 
 export default SignInPage;
