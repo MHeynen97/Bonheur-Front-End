@@ -1,7 +1,7 @@
 import './ContactPage.css';
 import SocialsComponent from "../../components/socialsComponent/SocialsComponent.jsx";
 import {useState} from "react";
-import axios from "axios";
+import {subscribeToNewsletter} from "../../helper/aanmeldenNieuwsbrief.js";
 
 function ContactPage() {
     const [naam, setNaam] = useState('');
@@ -13,23 +13,9 @@ function ContactPage() {
         event.preventDefault();
         setError('');
 
-        const url =
-            'https://novi-backend-api-wgsgz.ondigitalocean.app/api/nieuwsbrief';
-
         try {
-            await axios.post(
-                url,
-                {
-                    naam: naam,
-                    email: email,
-                },
-                {
-                    headers: {
-                        "novi-education-project-id":
-                            "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
-                    },
-                }
-            );
+            await subscribeToNewsletter(naam, email);
+
             setEmail('');
             setNaam('');
             setMessage('Het is gelukt. Je bent aangemeld voor de email');
@@ -42,7 +28,6 @@ function ContactPage() {
     return (
         <div className="contact-page">
 
-            {/* BOVEN */}
             <section className="contact-section">
                 <h2 className="contact-heading">Openingstijden</h2>
                 <table className="contact-table">

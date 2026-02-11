@@ -1,10 +1,12 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_APP_API_BASE_URL;
+
 async function patchPageElement(id, text) {
     const token = localStorage.getItem("accessToken");
 
     const url =
-        `https://novi-backend-api-wgsgz.ondigitalocean.app/api/paginaElementen/${id}`;
+        `${BASE_URL}/paginaElementen/${id}`;
 
     try {
         const response = await axios.patch(
@@ -12,10 +14,8 @@ async function patchPageElement(id, text) {
             { text }, // body
             {
                 headers: {
-                    "novi-education-project-id":
-                        "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
-                    Authorization: `Bearer ${token}`,
-                    "Content-Type": "application/json",
+                    "novi-education-project-id": import.meta.env.VITE_APP_API_PERSONAL_ID,
+                    Authorization: `Bearer ${token}`
                 },
             }
         );
