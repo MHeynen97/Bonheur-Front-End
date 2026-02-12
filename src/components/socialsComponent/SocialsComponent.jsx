@@ -8,7 +8,7 @@ export default function SocialsComponent() {
         <ul className="socialList">
             <li className="socialElement">
                 <a
-                    href="https://www.instagram.com/yourprofile"
+                    href="https://www.instagram.com/willemijnbonheur/"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -19,7 +19,7 @@ export default function SocialsComponent() {
 
             <li className="socialElement">
                 <a
-                    href="https://www.facebook.com/yourpage"
+                    href="https://www.facebook.com/WILLEMIJNBONHEUR/about/"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
@@ -30,7 +30,7 @@ export default function SocialsComponent() {
 
             <li className="socialElement">
                 <a
-                    href="https://www.pinterest.com/yourprofile"
+                    href="https://www.pinterest.com/bonheurshop/"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Pinterest"
