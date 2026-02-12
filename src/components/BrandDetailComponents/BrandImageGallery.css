@@ -1,0 +1,84 @@
+.brand-image-gallery {
+    max-width: 1200px;
+    margin: 32px auto 40px;
+    padding: 0 20px;
+}
+
+.brand-image-gallery-inner {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 360px;
+
+    border-radius: 22px;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-image-gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Buttons */
+.gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: rgba(0, 0, 0, 0.45);
+    color: #A0BDB2;
+
+    font-size: 1.8rem;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.gallery-btn:hover {
+    background: rgba(160, 189, 178, 0.25);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.gallery-btn.prev {
+    left: 14px;
+}
+
+.gallery-btn.next {
+    right: 14px;
+}
+
+/* indicator */
+.gallery-indicator {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #A0BDB2;
+    opacity: 0.8;
+}
+
+/* fallback */
+.brand-image-gallery-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #EBECEC;
+    opacity: 0.8;
+}
