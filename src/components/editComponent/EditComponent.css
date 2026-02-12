@@ -14,7 +14,7 @@
 /*BUTTON*/
 .editable-block-edit-button {
     position: absolute;
-    right: 14px;
+    left: 14px;
     bottom: 14px;
 
     height: 40px;
