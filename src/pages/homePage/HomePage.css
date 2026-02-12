@@ -1,5 +1,8 @@
+:root {
+    --home-image-air: 32px;
+}
+
 /* BASIS PAGINA */
-.home-banner-content,
 .over-section,
 .merken-section {
     max-width: 1200px;
@@ -7,50 +10,124 @@
     padding: 0 20px;
 }
 
-/* BANNER / INTRO */
+/* =========================================
+   HOME IMAGES: 3 kolommen
+   Grote | Vaste | Kleine
+   ========================================= */
+.home-images {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.8fr; /* big | fixed | small */
+    gap: var(--home-image-air);
+    align-items: start;
+
+    max-width: 1200px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
+}
+
+.home-images .editable-block-image {
+    border-radius: 8px;
+}
+
+.home-col--big {
+    position: relative;
+}
+
+/* overlay wrapper */
+.home-overlap-small {
+    position: absolute;
+    right: -18px;   /* beetje buiten de grote afbeelding */
+    bottom: -22px;  /* rechtsonder "valt" hij iets naar beneden */
+    width: min(320px, 45%); /* schaal mee */
+    z-index: 4;
+}
+
+.home-overlap-small .editable-block-image {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+
+/* VASTE AFBEELDING kolom + signature overlay */
+.home-col--fixed {
+    position: relative;
+    display: flex;
+    justify-content: flex-end; /* Willemien rechts in de kolom */
+    align-items: flex-start;
+}
+
+.home-banner-willemijn-image {
+    display: block;
+    width: 350px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.home-banner-signature-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    padding: 5% 2% 2% 2%;
+    background-color: #232F23;
+
+    width: 160px;
+    height: auto;
+    z-index: 2;
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+/* BANNER CONTENT */
 .home-banner-content {
     display: grid;
     gap: 24px;
-    margin-top: 32px;
+
+    max-width: 1200px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
 }
 
+/* SEASONAL CONTENT */
 .home-seasonal {
     padding: 20px 24px;
     border-radius: 16px;
+
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
+
     color: #EBECEC;
     line-height: 1.75;
 }
 
+.home-seasonal:hover {
+    border-color: rgba(160, 189, 178, 0.35);
+    transform: translateY(-1px);
+    transition: transform 160ms ease, border-color 160ms ease;
+}
 
 /* QUOTE */
 .home-quote {
     position: relative;
     margin: 0;
+
     text-align: center;
     padding: 32px 36px;
     border-radius: 24px;
 
-    background:
-            linear-gradient(
-                    135deg,
-                    rgba(160, 189, 178, 0.20),
-                    rgba(160, 189, 178, 0.04)
-            );
+    background: linear-gradient(
+            135deg,
+            rgba(160, 189, 178, 0.20),
+            rgba(160, 189, 178, 0.04)
+    );
 
     border: 1px solid rgba(160, 189, 178, 0.35);
-    box-shadow:
-            0 20px 50px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 
     color: #EBECEC;
     font-size: 1.25rem;
     line-height: 1.6;
     font-weight: 400;
-}
-
-.home-quote * {
-    color: inherit;
 }
 
 .home-quote::before {
@@ -76,10 +153,10 @@
     width: 60px;
     height: 3px;
     border-radius: 3px;
+
     background: #A0BDB2;
     opacity: 0.8;
 }
-
 
 /* SECTIES */
 .over-section,
@@ -102,24 +179,17 @@
     margin: 0;
     padding: 18px 20px;
     border-radius: 16px;
+
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
+
     color: #EBECEC;
     line-height: 1.75;
 }
 
 .over-section p:hover,
-.merken-section p:hover,
-.home-seasonal:hover {
+.merken-section p:hover {
     border-color: rgba(160, 189, 178, 0.35);
     transform: translateY(-1px);
     transition: transform 160ms ease, border-color 160ms ease;
-}
-
-@media (max-width: 768px) {
-    .home-banner-content,
-    .over-section,
-    .merken-section {
-        margin-bottom: 36px;
-    }
 }

@@ -2,7 +2,7 @@ import axios from "axios";
 
 const BASE_URL = import.meta.env.VITE_APP_API_BASE_URL;
 
-async function getPageElements() {
+export async function getPageElements() {
     const url = `${BASE_URL}/paginaElementen`;
 
     try {
@@ -18,5 +18,3 @@ async function getPageElements() {
         return [];
     }
 }
-
-export default getPageElements;
