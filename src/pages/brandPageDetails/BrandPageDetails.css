@@ -1,0 +1,98 @@
+.return-to-brands {
+    display: inline-block;
+    margin: 32px auto 24px;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    color: #A0BDB2;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.return-to-brands:hover {
+    background: rgba(160, 189, 178, 0.12);
+    color: #A0BDB2;
+}
+
+.merken-header,
+.merkomschrijving-kort,
+.merkomschrijving-lang {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+    padding: 0 20px;
+}
+
+/* HEADER */
+.merken-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    max-width: 1200px;
+    margin: 40px auto 32px;
+    padding: 0 20px;
+}
+
+.merken-header h1 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #A0BDB2;
+    text-align: center;
+}
+
+.brand-logo {
+    max-width: 180px;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+
+/* OMSCHRIJVINGEN */
+.merkomschrijving-kort p {
+    margin: 0;
+    padding: 22px 26px;
+
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: #EBECEC;
+    line-height: 1.75;
+    font-size: 1.05rem;
+
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.merkomschrijving-kort p:hover {
+    border-color: rgba(160, 189, 178, 0.35);
+    transform: translateY(-1px);
+}
+
+.merkomschrijving-lang p {
+    margin: 0;
+    padding: 26px 30px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.03),
+            rgba(255, 255, 255, 0.02)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: #EBECEC;
+    line-height: 1.8;
+    font-size: 1rem;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}

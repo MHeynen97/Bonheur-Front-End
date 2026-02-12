@@ -1,12 +1,14 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_APP_API_BASE_URL;
+
 async function getPageElements() {
-    const url = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/paginaElementen";
+    const url = `${BASE_URL}/paginaElementen`;
 
     try {
         const response = await axios.get(url, {
             headers: {
-                "novi-education-project-id": "b1613c9a-2cbd-4ce0-9778-476a8238eddc",
+                "novi-education-project-id": import.meta.env.VITE_APP_API_PERSONAL_ID,
             },
         });
 
