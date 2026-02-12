@@ -4,7 +4,7 @@
 
 /* BASIS PAGINA */
 .over-section,
-.merken-section {
+.willemijn-bonheur-section {
     max-width: 1200px;
     margin: 0 auto 48px;
     padding: 0 20px;
@@ -16,7 +16,7 @@
    ========================================= */
 .home-images {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 0.8fr; /* big | fixed | small */
+    grid-template-columns: 1.4fr 1fr 0.8fr;
     gap: var(--home-image-air);
     align-items: start;
 
@@ -36,9 +36,9 @@
 /* overlay wrapper */
 .home-overlap-small {
     position: absolute;
-    right: -18px;   /* beetje buiten de grote afbeelding */
-    bottom: -22px;  /* rechtsonder "valt" hij iets naar beneden */
-    width: min(320px, 45%); /* schaal mee */
+    right: -18px;
+    bottom: -22px;
+    width: min(320px, 45%);
     z-index: 4;
 }
 
@@ -52,7 +52,7 @@
 .home-col--fixed {
     position: relative;
     display: flex;
-    justify-content: flex-end; /* Willemien rechts in de kolom */
+    justify-content: flex-end;
     align-items: flex-start;
 }
 
@@ -160,14 +160,14 @@
 
 /* SECTIES */
 .over-section,
-.merken-section {
+.willemijn-bonheur-section {
     display: grid;
     gap: 12px;
     padding: 18px 18px 56px 18px;
 }
 
 .over-section h2,
-.merken-section h2 {
+.willemijn-bonheur-section h2 {
     margin: 0;
     color: #A0BDB2;
     font-weight: 600;
@@ -175,7 +175,7 @@
 }
 
 .over-section p,
-.merken-section p {
+.willemijn-bonheur-section p {
     margin: 0;
     padding: 18px 20px;
     border-radius: 16px;
@@ -188,7 +188,7 @@
 }
 
 .over-section p:hover,
-.merken-section p:hover {
+.willemijn-bonheur-section p:hover {
     border-color: rgba(160, 189, 178, 0.35);
     transform: translateY(-1px);
     transition: transform 160ms ease, border-color 160ms ease;

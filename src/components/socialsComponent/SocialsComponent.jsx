@@ -1,6 +1,7 @@
 import insta from "../../assets/instagram-logo.png";
 import facebook from "../../assets/facebook-logo.png";
 import pinterest from "../../assets/pinterest-logo.png";
+import "./SocialsComponent.css"
 
 export default function SocialsComponent() {
     return (

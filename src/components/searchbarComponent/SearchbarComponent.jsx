@@ -3,8 +3,8 @@ import axios from "axios";
 import {useState} from "react";
 
 export default function SearchBarComponent({onResult, onClear}) {
-    const[error, setError] = useState('');
-    const[searchQuery, setSearchQuery] = useState('');
+    const [error, setError] = useState('');
+    const [searchQuery, setSearchQuery] = useState('');
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -13,7 +13,7 @@ export default function SearchBarComponent({onResult, onClear}) {
         const url =
             `https://novi-backend-api-wgsgz.ondigitalocean.app/api/merken?merkNaam=${encodeURIComponent(searchQuery)}`;
 
-        try{
+        try {
             const response = await axios.get(
                 url,
                 {
@@ -23,14 +23,13 @@ export default function SearchBarComponent({onResult, onClear}) {
                 });
             const merk = response.data?.[0];
 
-            if(!merk) {
+            if (!merk) {
                 setError(`${searchQuery} bestaat niet. Probeer het opnieuw.`);
                 onResult?.(null);
                 return;
             }
             onResult?.(merk);
-        }
-        catch (error) {
+        } catch (error) {
             console.log(error);
             setError(`${searchQuery} bestaat niet. Probeer het opnieuw.`);
             onResult?.(null);
@@ -38,7 +37,7 @@ export default function SearchBarComponent({onResult, onClear}) {
     }
 
     return (
-        <>
+        <div className="search-bar-container">
             <div className="searchbarComponent">
                 <form className="searchbarComponentForm" onSubmit={handleSubmit}>
                     <input
@@ -59,9 +58,11 @@ export default function SearchBarComponent({onResult, onClear}) {
                         }}
                     />
                     <button type="submit" disabled={searchQuery.trim() === ''}>Zoek</button>
-                    {error && <span id="error-message">{error}</span>}
                 </form>
             </div>
-        </>
+            <div className="error-container">
+                {error && <span id="error-message">{error}</span>}
+            </div>
+        </div>
     )
 }
