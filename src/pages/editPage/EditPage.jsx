@@ -1,13 +1,13 @@
-import { useEffect, useState, useContext, useMemo } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
-import { AuthContext } from "../../context/AuthContext.jsx";
+import {useEffect, useState, useContext, useMemo} from "react";
+import {useSearchParams, useNavigate} from "react-router-dom";
+import {AuthContext} from "../../context/AuthContext.jsx";
 import {getPageElements} from "../../helper/getPageElements.js";
 import {patchPageElement} from "../../helper/patchPageElement.js";
-import { fileToBase64 } from "../../helper/fileToBase64.js";
+import resolveImageSrc from "../../helper/resolveImageSrc.js";
 import "./EditPage.css";
 
 function EditPage() {
-    const { isAuth } = useContext(AuthContext);
+    const {isAuth} = useContext(AuthContext);
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
 
@@ -34,7 +34,7 @@ function EditPage() {
                 setCurrent(found);
 
                 setText(found?.text ?? "");
-                setPreview(found?.afbeelding ?? "");
+                setPreview(resolveImageSrc(found?.afbeelding) ?? "");
                 setFile(null);
 
                 setStatus("idle");
@@ -72,17 +72,24 @@ function EditPage() {
             setError(null);
 
             if (isImageType) {
+                // check op lege afbeelding
                 if (!file) throw new Error("Kies eerst een afbeelding");
 
-                const base64 = await fileToBase64(file);
+                // check op max afbeelding grootte
+                if (file.size > 2_097_152) {
+                    throw new Error("Bestand te groot. Max 2MB.");
+                }
 
-                await patchPageElement(current.id, {
-                    afbeelding: base64,
-                });
+                const fd = new FormData();
+                try {
+                    fd.append("afbeelding", file);
+                } catch (e) {
+                    console.log(e, "something went wrong");
+                }
+
+                await patchPageElement(current.id, fd);
             } else {
-                await patchPageElement(current.id, {
-                    text,
-                });
+                await patchPageElement(current.id, {text});
             }
 
             navigate(-1);
@@ -106,7 +113,7 @@ function EditPage() {
                         <img
                             src={preview}
                             alt={elementKey}
-                            style={{ maxWidth: "100%", marginBottom: 12 }}
+                            style={{maxWidth: "100%", marginBottom: 12}}
                         />
                     )}
 
@@ -121,11 +128,11 @@ function EditPage() {
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     rows={8}
-                    style={{ width: "100%" }}
+                    style={{width: "100%"}}
                 />
             )}
 
-            <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
+            <div style={{marginTop: 12, display: "flex", gap: 8}}>
                 <button type="button" onClick={() => navigate(-1)}>
                     Annuleren
                 </button>
@@ -140,7 +147,7 @@ function EditPage() {
             </div>
 
             {status === "error" && (
-                <p style={{ color: "crimson" }}>
+                <p style={{color: "crimson"}}>
                     Fout: {String(error?.message ?? error)}
                 </p>
             )}

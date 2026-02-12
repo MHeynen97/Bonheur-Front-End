@@ -1,16 +1,19 @@
-import {useContext, useEffect, useMemo, useState} from "react";
-import {useNavigate} from "react-router-dom";
-import {AuthContext} from "../../context/AuthContext.jsx";
-import {getPageElements} from "../../helper/getPageElements.js";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext.jsx";
+import { getPageElements } from "../../helper/getPageElements.js";
+import resolveImageSrc from "../../helper/resolveImageSrc.js";
 import "./EditComponent.css";
 
-function EditComponent({element, as: Wrapper = "section", className = "", type = ""}) {
-    const {isAuth} = useContext(AuthContext);
+function EditComponent({ element, as: Wrapper = "section", className = "", type = "" }) {
+    const { isAuth } = useContext(AuthContext);
     const navigate = useNavigate();
 
     const [pageElements, setPageElements] = useState([]);
     const [status, setStatus] = useState("idle"); // idle | loading | error
     const [error, setError] = useState(null);
+
+
 
     useEffect(() => {
         let cancelled = false;
@@ -28,7 +31,7 @@ function EditComponent({element, as: Wrapper = "section", className = "", type =
             } catch (e) {
                 if (!cancelled) {
                     setError(e);
-                    console.error(error);
+                    console.error(e); // ✅ fix: log de echte error
                     setStatus("error");
                 }
             }
@@ -40,7 +43,6 @@ function EditComponent({element, as: Wrapper = "section", className = "", type =
         };
     }, [element]);
 
-    // performance verbetering
     const contentItem = useMemo(
         () => pageElements.find((item) => item.element === element) ?? null,
         [pageElements, element]
@@ -57,11 +59,10 @@ function EditComponent({element, as: Wrapper = "section", className = "", type =
     if (status === "loading") return <p>Content laden…</p>;
     if (status === "error") return <p>Er ging iets mis bij laden.</p>;
 
-    //check voor leeg item en laat bewerk knop alsnog zien
     if (!contentItem) {
         return (
             <div className={`editable-block ${className}`}>
-                <Wrapper className="editable-block-content"/>
+                <Wrapper className="editable-block-content" />
                 {isAuth && (
                     <button
                         type="button"
@@ -79,15 +80,19 @@ function EditComponent({element, as: Wrapper = "section", className = "", type =
     let content;
     switch (normalizedType) {
         case "afbeelding":
-        case "image":
-            content = contentItem?.afbeelding ? (
+        case "image": {
+            const src = resolveImageSrc(contentItem?.afbeelding);
+
+            content = src ? (
                 <img
                     className="editable-block-image"
-                    src={contentItem.afbeelding}
+                    src={src}
                     alt={contentItem?.element ?? "afbeelding"}
                 />
             ) : null;
+
             break;
+        }
 
         case "text":
         default:
@@ -97,9 +102,7 @@ function EditComponent({element, as: Wrapper = "section", className = "", type =
 
     return (
         <div className={`editable-block ${className}`}>
-            <Wrapper className="editable-block-content">
-                {content}
-            </Wrapper>
+            <Wrapper className="editable-block-content">{content}</Wrapper>
 
             {isAuth && (
                 <button
