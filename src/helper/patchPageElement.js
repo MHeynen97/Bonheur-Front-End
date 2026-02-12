@@ -2,7 +2,7 @@ import axios from "axios";
 
 const BASE_URL = import.meta.env.VITE_APP_API_BASE_URL;
 
-async function patchPageElement(id, text) {
+async function patchPageElement(id, data) {
     const token = localStorage.getItem("accessToken");
 
     const url =
@@ -11,7 +11,7 @@ async function patchPageElement(id, text) {
     try {
         const response = await axios.patch(
             url,
-            { text }, // body
+            data, // body
             {
                 headers: {
                     "novi-education-project-id": import.meta.env.VITE_APP_API_PERSONAL_ID,
