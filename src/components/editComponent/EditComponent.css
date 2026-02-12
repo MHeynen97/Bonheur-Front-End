@@ -19,7 +19,7 @@
 
     height: 40px;
     padding: 0 14px;
-    border-radius: 999px; /* pill */
+    border-radius: 999px;
     border: 1px solid rgba(35, 47, 35, 0.25);
 
     background: #A0BDB2;

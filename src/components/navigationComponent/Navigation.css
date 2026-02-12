@@ -1,43 +1,40 @@
 .navigation {
     position: relative;
-}
-
-/* Hamburger button */
-.hamburger {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-}
-
-.hamburger img {
-    max-width: 50px;
-    display: block;
-}
-
-/* Hamburger menu container */
-.hamburgerList {
-    list-style: none;
-    padding: 15px;
-    margin: 0;
-
-    /* GEEN width, GEEN vw */
-    background-color: #232F23;
-}
-
-/* Closed state */
-.hamburgerList.is-closed {
-    display: none;
-}
-
-/* Open state */
-.hamburgerList.is-open {
     display: flex;
-    flex-direction: column;
-    gap: 15px;
+    align-items: flex-start;
+    width: 100%;
 }
 
-/* Navigation links inside hamburger */
+/* NAV LINKS */
+.navbar-nav {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-nav a {
+    color: #A0BDB2;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 4px;
+}
+
+.navbar-nav a:hover {
+    color: #EBECEC;
+}
+
+.active-link {
+    border-bottom: 2px solid #A0BDB2;
+}
+
 .navList {
     list-style: none;
     padding: 0;
@@ -58,23 +55,11 @@
     color: #EBECEC;
 }
 
-/* Socials */
-.socialList {
-    display: flex;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.socialMedia {
-    max-width: 40px;
-    display: block;
-}
 
 /*AUTHENTICATION BUTTONS*/
 .auth-button {
-    margin-top: 12px;
+    margin-left: auto;
+    margin-top: 0;
     padding: 10px 16px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.15);

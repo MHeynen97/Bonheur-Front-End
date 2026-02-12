@@ -42,14 +42,20 @@ function BrandPage() {
             <div className="inner-brandpage-container">
                 <h1>Merken</h1>
 
+                <blockquote className="merken-quote">
+                    Sterke merken - Merken zijn net mensen. Elk een eigen signatuur...
+                </blockquote>
+
                 <div className="search-bar-container">
                     <SearchBarComponent
                         onResult={(merk) => setSelectedBrand(merk)}
                         onClear={() => setSelectedBrand(null)}/>
                 </div>
 
-                {loading && <p>Bezig met laden...</p>}
-                {error && <p className="error">{error}</p>}
+                <div>
+                    {loading && <p>Bezig met laden...</p>}
+                    {error && <p className="error">{error}</p>}
+                </div>
 
                 {/*Als er gezocht wordt naar een merk*/}
                 {selectedBrand ? (

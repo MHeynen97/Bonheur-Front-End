@@ -1,0 +1,13 @@
+/* Socials */
+.socialList {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.socialMedia {
+    max-width: 40px;
+    display: block;
+}
