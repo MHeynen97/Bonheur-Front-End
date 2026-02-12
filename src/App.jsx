@@ -4,7 +4,9 @@ import BrandsDetails from './pages/brandPageDetails/BrandPageDetails.jsx';
 import Contact from './pages/contactPage/ContactPage.jsx';
 import SignIn from './pages/signInPage/SignInPage.jsx';
 import Edit from './pages/editPage/EditPage.jsx';
-import {Route, Routes, NavLink, useNavigate, Navigate} from 'react-router-dom';
+import logo from './assets/LogoTrace_Gold.png';
+import {Route, Routes, useNavigate, Navigate} from 'react-router-dom';
+import { motion, useScroll, useTransform } from "motion/react";
 
 import logoBanner from './assets/logo-groot.svg';
 import './App.css';
@@ -16,6 +18,13 @@ import SocialsComponent from "./components/socialsComponent/SocialsComponent.jsx
 function App() {
     const navigate = useNavigate();
     const {isAuth} = useContext(AuthContext);
+
+    const { scrollYProgress } = useScroll();
+
+    const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
+    const y = useTransform(scrollYProgress, [0, 1], [0, -24]);
+    const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+
 
     return (
         <>
@@ -46,9 +55,13 @@ function App() {
                 <li>
                     <p>Volg ons op: <SocialsComponent/></p>
                 </li>
+
+                <motion.a className="corner-logo" href="/" aria-label="Home" style={{ rotate, y, scale }}>
+                    <img src={logo} alt="Logo" />
+                </motion.a>
+
             </footer>
         </>
-
     );
 }
 
