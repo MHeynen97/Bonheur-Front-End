@@ -11,16 +11,11 @@ import BrandImageGallery from "../../components/BrandDetailComponents/BrandImage
 export default function BrandPageDetails() {
     const { id } = useParams();
     const location = useLocation();
-
-    // Zorg dat het een number is, omdat merkId vaak number is
     const brandId = Number(id);
 
-    // 1) brand uit state of ophalen
     const initialBrand = location.state?.brand ?? null;
     const { brand, loading, error } = useBrand(brandId, initialBrand);
 
-    // 2) images ophalen zodra brandId bestaat
-    // (we gebruiken brandId uit de route; dat is voldoende om te filteren)
     const {
         brandImages,
         loading: imagesLoading,
@@ -33,9 +28,13 @@ export default function BrandPageDetails() {
 
     return (
         <>
-            <Link to="/merken" className="return-to-brands">
-                Terug naar merken
-            </Link>
+
+            <BrandImageGallery
+                brandName={brand.merkNaam}
+                images={brandImages}
+                loading={imagesLoading}
+                error={imagesError}
+            />
 
             <BrandHeader brand={brand} />
 
@@ -48,13 +47,10 @@ export default function BrandPageDetails() {
                 className="merkomschrijving-lang"
                 text={brand.merkOmschrijving}
             />
+            <Link to="/merken" className="return-to-brands">
+                Terug naar merken
+            </Link>
 
-            <BrandImageGallery
-                brandName={brand.merkNaam}
-                images={brandImages}
-                loading={imagesLoading}
-                error={imagesError}
-            />
         </>
     );
 }

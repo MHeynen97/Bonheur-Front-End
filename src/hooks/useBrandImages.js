@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import { getBrandImages } from "../helper/getBrandImages.js";
+import { useEffect, useState } from "react";
+import { getBrandImageById } from "../helper/getBrandImageById.js";
 
 export function useBrandImages(brandId) {
-    const [allImages, setAllImages] = useState([]);
+    const [brandImages, setBrandImages] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -16,10 +16,10 @@ export function useBrandImages(brandId) {
             setError("");
 
             try {
-                const data = await getBrandImages();
+                const data = await getBrandImageById(brandId);
                 if (cancelled) return;
 
-                setAllImages(Array.isArray(data) ? data : []);
+                setBrandImages(Array.isArray(data) ? data : []);
             } catch (e) {
                 if (!cancelled) setError("Kon afbeeldingen niet ophalen.");
                 console.error(e);
@@ -34,11 +34,6 @@ export function useBrandImages(brandId) {
             cancelled = true;
         };
     }, [brandId]);
-
-    const brandImages = useMemo(() => {
-        if (!brandId) return [];
-        return allImages.filter((img) => img.merkId === brandId);
-    }, [allImages, brandId]);
 
     return { brandImages, loading, error };
 }

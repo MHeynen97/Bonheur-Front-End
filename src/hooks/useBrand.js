@@ -41,7 +41,6 @@ export function useBrand(brandId, initialBrand = null) {
         return () => {
             cancelled = true;
         };
-        // brand staat bewust in deps: als brand eenmaal gezet is, stopt fetch
     }, [brandId, brand]);
 
     return { brand, setBrand, loading, error };
