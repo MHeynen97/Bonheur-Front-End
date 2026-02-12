@@ -1,11 +1,11 @@
-import { useContext, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { AuthContext } from "../../context/AuthContext.jsx";
-import getPageElements from "../../helper/getPageElements.js";
+import {useContext, useEffect, useMemo, useState} from "react";
+import {useNavigate} from "react-router-dom";
+import {AuthContext} from "../../context/AuthContext.jsx";
+import {getPageElements} from "../../helper/getPageElements.js";
 import "./EditComponent.css";
 
-function EditComponent({ element, as: Wrapper = "section", className = "", type = "" }) {
-    const { isAuth } = useContext(AuthContext);
+function EditComponent({element, as: Wrapper = "section", className = "", type = ""}) {
+    const {isAuth} = useContext(AuthContext);
     const navigate = useNavigate();
 
     const [pageElements, setPageElements] = useState([]);
@@ -33,8 +33,11 @@ function EditComponent({ element, as: Wrapper = "section", className = "", type 
                 }
             }
         }
+
         load();
-        return () => { cancelled = true; };
+        return () => {
+            cancelled = true;
+        };
     }, [element]);
 
     // performance verbetering
@@ -58,7 +61,7 @@ function EditComponent({ element, as: Wrapper = "section", className = "", type 
     if (!contentItem) {
         return (
             <div className={`editable-block ${className}`}>
-                <Wrapper className="editable-block-content" />
+                <Wrapper className="editable-block-content"/>
                 {isAuth && (
                     <button
                         type="button"

@@ -2,7 +2,7 @@ import axios from "axios";
 
 const BASE_URL = import.meta.env.VITE_APP_API_BASE_URL;
 
-async function patchPageElement(id, data) {
+export async function patchPageElement(id, data) {
     const token = localStorage.getItem("accessToken");
 
     const url =
@@ -26,5 +26,3 @@ async function patchPageElement(id, data) {
         throw error;
     }
 }
-
-export default patchPageElement;
