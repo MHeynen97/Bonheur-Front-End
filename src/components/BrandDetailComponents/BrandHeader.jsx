@@ -1,4 +1,5 @@
 import resolveImageSrc from "../../helper/resolveImageSrc.js";
+import "./BrandHeader.css"
 
 export default function BrandHeader({ brand }) {
     const logoSrc = resolveImageSrc(brand?.logo);

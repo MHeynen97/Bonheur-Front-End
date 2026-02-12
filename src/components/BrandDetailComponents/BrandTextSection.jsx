@@ -1,3 +1,4 @@
+import "./BrandTextSection.css"
 
 export default function BrandTextSection({ className, text }) {
     if (!text) return null;
