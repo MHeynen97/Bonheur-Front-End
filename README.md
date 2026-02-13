@@ -50,7 +50,8 @@ afbeeldingen aan te passen zonder tussenkomst van een ontwikkelaar.
 
 **Site impressies**
 
-![Impressie van de site niet ingelogd](assets/screenshot-site-niet-ingelogd.png)
+![Impressie van de site niet ingelogd](public/screenshot-site-niet-ingelogd.png)
+
 
 ---
 
