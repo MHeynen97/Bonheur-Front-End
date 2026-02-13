@@ -9,9 +9,11 @@ function SignInPage() {
     const {login} = useContext(AuthContext);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
 
     async function handleSubmit(e) {
         e.preventDefault();
+        setError('');
 
         try {
             const response = await axios.post(url,
@@ -24,8 +26,8 @@ function SignInPage() {
                     }
                 });
             login(response.data);
-            console.log(response)
         } catch (error) {
+            setError('Onjuiste inloggegevens');
             console.error(error);
         }
     }
@@ -54,6 +56,9 @@ function SignInPage() {
 
                     <button type="submit">Sign in</button>
                 </form>
+                <div className="signin-error-container">
+                    {error && <p className="error">{error}</p>}
+                </div>
             </section>
         </div>
     );
