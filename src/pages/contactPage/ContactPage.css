@@ -123,10 +123,37 @@
     outline: none;
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
-    .contact-row {
-        flex-direction: column;
-        gap: 24px;
-    }
+
+.error,
+.message {
+    flex-basis: 100%;
+    width: 100%;
+    order: 3;
+
+    display: block;
+    margin: 6px 0 0;
+    padding: 12px 14px 12px 42px;
+    border-radius: 12px;
+
+    align-self: center;
+    text-align: center;
+
+    font-family: system-ui;
+    color: #ed8888;
+
+    border: 1px solid rgba(255, 107, 107, 0.45);
+    background: linear-gradient(
+            135deg,
+            rgba(255, 107, 107, 0.14),
+            rgba(255, 107, 107, 0.04)
+    );
+
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    position: relative;
+}
+
+.nieuwsbrief-status-container {
+    display:flex;
+    flex-direction: column;
+    padding-bottom:10%;
 }

@@ -1,7 +1,8 @@
 import './ContactPage.css';
 import SocialsComponent from "../../components/socialsComponent/SocialsComponent.jsx";
 import {useState} from "react";
-import {subscribeToNewsletter} from "../../helper/aanmeldenNieuwsbrief.js";
+import {subscribeToNewsletter} from "../../helper/subscribeToNewsletter.js";
+import {checkExistingEmails} from "../../helper/checkExistingEmails.js";
 
 function ContactPage() {
     const [naam, setNaam] = useState('');
@@ -13,15 +14,20 @@ function ContactPage() {
         event.preventDefault();
         setError('');
 
-        try {
-            await subscribeToNewsletter(naam, email);
-
-            setEmail('');
-            setNaam('');
-            setMessage('Het is gelukt. Je bent aangemeld voor de email');
-        } catch (error) {
-            console.log(error);
-            setError("Aanmelden niet gelukt.");
+        let check = await checkExistingEmails(email);
+        if (check) {
+            try {
+                await subscribeToNewsletter(naam, email);
+                setEmail('');
+                setNaam('');
+                setMessage('Het is gelukt. Je bent aangemeld voor de nieuwsbrief');
+            } catch (error) {
+                console.log(error);
+                setError("Aanmelden niet gelukt.");
+            }
+        }
+        else{
+            setError('Je bent al aangemeld voor de nieuwsbrief');
         }
     }
 
@@ -80,8 +86,10 @@ function ContactPage() {
                         />
                         <button type="submit">Aanmelden</button>
                     </form>
-                    {error && <p className="error">{error}</p>}
-                    {message && <p className="message">{message}</p>}
+                    <div className="nieuwsbrief-status-container">
+                        {error && <p className="error">{error}</p>}
+                        {message && <p className="message">{message}</p>}
+                    </div>
                 </section>
             </div>
         </div>
